@@ -1,4 +1,13 @@
 :root { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 88px;
+  z-index: 9;
+  background: var(--paper);
+  pointer-events: none;
+}
 .page-screen {
   display: grid;
   align-items: center;
