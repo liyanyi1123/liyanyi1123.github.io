@@ -11,7 +11,7 @@ The six user-supplied poster references are the implementation target, in their 
 | 5 | Highway project | Flower portrait across center, short description on left, oversized project number at right |
 | 6 | Contact | Girl and cat centered, copy on left, vertical statement at right, large closing word near the bottom |
 
-Typography uses heavy black display text, small gray body text, and fixed size steps for desktop, tablet, and phone. Background colors match each source. No cards, gradients, added decoration, or colored metric panels.
+Typography uses heavy black display text, small gray body text, and fixed size steps for desktop, tablet, and phone. Background colors match each source. The six illustrated spreads retain their unframed layouts without gradients or added decoration. The separate Skills & Life section uses cards as requested in the later reference.
 
 All editable copy, navigation, controls, and labels are HTML. Bitmap assets contain illustration only. Image cleanup is performed locally. No external image API is used.
 
@@ -38,3 +38,19 @@ Browser checks cover desktop, 1024px tablet, and 390px / 320px mobile layouts. B
 Static verification checks 65 bilingual fields, two education records, four internships, two projects, six spreads, seven dialogs, unique IDs, dialog targets, local assets, contact values, and compatibility redirects for the removed Research/Career categories. Build, JavaScript syntax and whitespace checks pass.
 
 Visual adaptations are deliberate: English and Chinese have different line lengths; mobile moves text around the artwork; full descriptions use reading dialogs to retain the references' sparse poster compositions. Several supplied images are only about 730px wide, so enlarged artwork remains softer than the live HTML text. Original font files were not supplied; local fonts approximate their weight and proportions.
+
+## Navigation and Skills & Life reference lock
+
+The later user-supplied screenshot adds persistent navigation, a resume download, and a deck beside a drawn profile card. Preserve these interaction and layout cues while keeping the existing illustrated site's black typography and quiet surfaces.
+
+| Decision | Source and role | Implementation |
+| --- | --- | --- |
+| Six navigation destinations and resume download | User request and screenshot header | Full desktop navigation, compact menu on smaller screens, active section highlight |
+| Deck beside drawn card | User screenshot | Left deck and right profile card on desktop; compact deck above the card on phones |
+| Six skills and three interests | Resume and explicit user content | Bilingual card fronts, descriptions and supporting experience on the reverse |
+| Image placeholders | User explicitly plans to supply images later | Stable image slots for art and AI, photography, and travel |
+| Colors and typography | Existing site, supplemented by screenshot's pastel cards | Black commands, pale green skill cards, pale peach hobby cards, restrained borders |
+
+The original screenshot's gradient canvas and nested outer panel are intentionally omitted to retain continuity with the established site. Card dimensions remain stable when switching languages, drawing, and flipping. Keyboard controls use native buttons, reduced-motion preferences disable rotation, and reverse-side descriptions are associated with the active card for assistive technology.
+
+Validated on 2026-12-01 using local Chrome through the bundled Playwright runtime (Browser plugin not available). Viewports: 1440 x 1000, 1280 x 800, 1121 x 800, 1024 x 768, 768 x 1024, 390 x 844, and 320 x 700. Both languages passed navigation, header overflow, every card's reverse-side content, previous/next wrapping, random drawing without repeats, keyboard flipping, language persistence, and mobile menu checks. The downloaded PDF's SHA-256 matches the supplied resume. All seven reading dialogs still open and close. No JavaScript or console errors were observed. The active navigation now recognizes the final section at the page bottom even when that section cannot reach the normal scroll boundary. Safari and Firefox were not tested.

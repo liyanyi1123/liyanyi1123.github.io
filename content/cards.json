@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ai-product",
+    "kind": "skill",
+    "mark": "AI",
+    "eyebrow": "PRODUCT THINKING",
+    "title": {"zh": "AI 产品设计", "en": "AI Product Design"},
+    "subtitle": {"zh": "需求洞察 · MVP · 产品落地", "en": "User needs · MVPs · Delivery"},
+    "description": {"zh": "把真实业务问题转化为可验证的 AI 产品方案，串联需求、交互流程、功能优先级与上线验收。", "en": "Turn business problems into testable AI product proposals, connecting user needs, interaction flows, feature priorities and launch acceptance."},
+    "evidence": {"zh": "在快手参与 ITSM 与 Kit 产品设计，从 0 到 1 规划三阶 MVP；在招联金融设计辅助辨证 Agent 的问诊流程。", "en": "Designed a three-stage MVP for Kuaishou's ITSM and Kit products, and consultation flows for Zhaolian Finance's diagnostic-support agent."}
+  },
+  {
+    "id": "prompt-workflows",
+    "kind": "skill",
+    "mark": "LLM",
+    "eyebrow": "PROMPTS & WORKFLOWS",
+    "title": {"zh": "Prompt 与工作流", "en": "Prompts & Workflows"},
+    "subtitle": {"zh": "动态 Prompt 链 · Agent 交互", "en": "Prompt chains · Agent interactions"},
+    "description": {"zh": "围绕任务设计提示词与多阶段流程，让大模型输出更稳定，也让交互有明确的状态与结束条件。", "en": "Design prompts and multi-stage workflows for reliable model outputs, with clear interaction states and stopping conditions."},
+    "evidence": {"zh": "在快手设计动态 Prompt 链，将输出与理想集之间的 Gap 降低 63%；设计主诉解析、缺项识别与定向追问流程。", "en": "Built dynamic prompt chains at Kuaishou that reduced the gap to reference answers by 63%, and designed parsing, missing-field detection and targeted follow-up flows."}
+  },
+  {
+    "id": "knowledge-graphs",
+    "kind": "skill",
+    "mark": "KG",
+    "eyebrow": "CONNECTED KNOWLEDGE",
+    "title": {"zh": "知识图谱", "en": "Knowledge Graphs"},
+    "subtitle": {"zh": "知识抽取 · 实体关系 · 来源追溯", "en": "Extraction · Relations · Provenance"},
+    "description": {"zh": "用结构化知识连接领域信息与大模型，设计实体、属性、关系及抽取规范，支持知识检索与生成约束。", "en": "Connect domain knowledge and language models through structured entities, attributes, relations and extraction rules for retrieval and guided generation."},
+    "evidence": {"zh": "在招联金融沉淀 2,000+ 临床知识单元；在 CultureWeave 中以文化知识指导脚本、图像与视频生成。", "en": "Built over 2,000 clinical knowledge units at Zhaolian Finance, and used cultural knowledge to guide scripts, images and videos in CultureWeave."}
+  },
+  {
+    "id": "model-evaluation",
+    "kind": "skill",
+    "mark": "QA",
+    "eyebrow": "MEASURE & IMPROVE",
+    "title": {"zh": "模型评测与数据质量", "en": "Model Evaluation & Data Quality"},
+    "subtitle": {"zh": "效果评测 · 数据清洗 · 智能标注", "en": "Evaluation · Data quality · Annotation"},
+    "description": {"zh": "从回答质量、功能完整性与数据质量出发评估 AI 效果，将问题定位和人工反馈转化为产品迭代依据。", "en": "Evaluate response quality, functional completeness and data quality, using error analysis and human feedback to guide product iterations."},
+    "evidence": {"zh": "在字节跳动参与客服 Agent 评测与智能预标注工具设计，减少人工操作步骤 60%；在快手参与 AI 质检数据清洗与质量控制。", "en": "Evaluated support agents and helped design pre-annotation tools at ByteDance, reducing manual steps by 60%; cleaned and quality-checked AI QA data at Kuaishou."}
+  },
+  {
+    "id": "multimodal-generation",
+    "kind": "skill",
+    "mark": "GEN",
+    "eyebrow": "MULTIMODAL CREATION",
+    "title": {"zh": "多模态生成", "en": "Multimodal Generation"},
+    "subtitle": {"zh": "脚本 · 图像 · 视频", "en": "Scripts · Images · Video"},
+    "description": {"zh": "把文本创意、视觉表达与视频创作连接起来，关注生成内容的一致性、可控性和文化来源。", "en": "Connect written ideas, visual expression and video creation, with attention to consistency, controllability and cultural sources."},
+    "evidence": {"zh": "独立开发 CultureWeave，集成 DeepSeek、Seedream 与 Seedance，串联脚本、关键帧与视频合成，帧间 LPIPS 降低 19.6%。", "en": "Independently built CultureWeave with DeepSeek, Seedream and Seedance, connecting scripts, keyframes and video synthesis and reducing inter-frame LPIPS by 19.6%."}
+  },
+  {
+    "id": "ai-development",
+    "kind": "skill",
+    "mark": "DEV",
+    "eyebrow": "FROM IDEA TO PROTOTYPE",
+    "title": {"zh": "AI 应用开发", "en": "AI Application Development"},
+    "subtitle": {"zh": "Python · JavaScript · API 集成", "en": "Python · JavaScript · API integration"},
+    "description": {"zh": "把 AI 方案做成可使用的 Web 原型，连接模型接口、前端交互与数据存储，并处理失败重试和任务状态。", "en": "Build usable web prototypes that connect model APIs, user interfaces and data storage, with retries and persistent task state."},
+    "evidence": {"zh": "使用 Python / JavaScript 开发 CultureWeave；在高速公路检测项目中使用 Vue、FastAPI 与 MySQL，接入 YOLOv8 与 DeepSORT。", "en": "Developed CultureWeave in Python and JavaScript, and integrated YOLOv8 and DeepSORT with Vue, FastAPI and MySQL for highway event detection."}
+  },
+  {
+    "id": "art-ai",
+    "kind": "hobby",
+    "mark": "ART",
+    "eyebrow": "ART MEETS AI",
+    "image": "/assets/cards/image-placeholder.svg",
+    "imageAlt": {"zh": "艺术与 AI 作品图片占位", "en": "Placeholder for artwork created with AI"},
+    "title": {"zh": "艺术 × AI", "en": "Art × AI"},
+    "subtitle": {"zh": "AI 辅助动画 · 非遗文化传承", "en": "AI-assisted animation · Cultural heritage"},
+    "description": {"zh": "喜欢探索艺术与 AI 相遇的可能：用 AI 辅助动画创作，也让技术参与非遗文化的记录、表达与传承。", "en": "I enjoy exploring where art meets AI: using AI to help create animation and to document, express and share intangible cultural heritage."},
+    "evidence": {"zh": "从文化故事到动态影像，让技术成为表达的一部分。", "en": "From cultural stories to moving images, technology becomes part of the creative expression."}
+  },
+  {
+    "id": "photography",
+    "kind": "hobby",
+    "mark": "PHOTO",
+    "eyebrow": "THROUGH THE LENS",
+    "image": "/assets/cards/image-placeholder.svg",
+    "imageAlt": {"zh": "摄影作品图片占位", "en": "Placeholder for photography"},
+    "title": {"zh": "摄影", "en": "Photography"},
+    "subtitle": {"zh": "观察 · 光影 · 日常", "en": "Observation · Light · Everyday life"},
+    "description": {"zh": "用镜头观察日常，在光影和构图里发现细节。摄影是我的另一种记录方式，也是持续保持好奇的方法。", "en": "I enjoy observing everyday life through a lens and noticing details in light and composition. Photography is another way to keep a record and stay curious."},
+    "evidence": {"zh": "把看见的瞬间，留给之后的自己。", "en": "Keeping a moment to return to later."}
+  },
+  {
+    "id": "travel",
+    "kind": "hobby",
+    "mark": "AWAY",
+    "eyebrow": "OUT IN THE WORLD",
+    "image": "/assets/cards/image-placeholder.svg",
+    "imageAlt": {"zh": "旅行照片占位", "en": "Placeholder for travel photography"},
+    "title": {"zh": "旅行", "en": "Travel"},
+    "subtitle": {"zh": "新的地方 · 新的视角", "en": "New places · New perspectives"},
+    "description": {"zh": "喜欢走进不同的地方，感受当地的生活与文化。旅行带来新的观察，也为创作积累新的灵感。", "en": "I enjoy visiting different places and experiencing local life and culture. Travel brings fresh observations and new inspiration for creative work."},
+    "evidence": {"zh": "带着好奇出发，把新的视角带回来。", "en": "Setting out with curiosity and returning with a new perspective."}
+  }
+]

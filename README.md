@@ -5,6 +5,8 @@
 GitHub Pages 从 main 分支根目录发布静态网站。主页支持完整中英文切换并记忆选择。
 整站按六张插画参考图排布：自我介绍、教育背景、实习经历、CultureWeave、
 高速公路检测和联系方式。完整简历、学术成果与视频在七个阅读层中展示。
+顶部导航连接关于我、教育背景、工作经历、作品集、技能与爱好、联系我六个模块，
+并提供中文简历 PDF 下载；窄屏通过菜单展开导航。
 
 Research 和 Career 不再作为独立分类；旧路径 `/research/` 和 `/career/`
 仅保留跳转到主页的兼容页面，不列入站点地图。
@@ -13,6 +15,11 @@ Research 和 Career 不再作为独立分类；旧路径 `/research/` 和 `/care
 页面模板位于 `scripts/build.mjs`，样式与交互位于 `assets/site.css` 和 `assets/site.js`。
 修改内容或模板后运行 `npm run build` 生成 `index.html`，无需安装依赖。
 六屏插画位于 `assets/art/`，由用户提供的参考图在本地去除旧文字后生成。
+技能与爱好卡片维护在 `content/cards.json`，包含六张技能卡和三张爱好卡。
+卡片支持随机抽取、前后翻页、点击或键盘翻面；每轮随机抽取不会重复。
+爱好图片暂用 `assets/cards/image-placeholder.svg`，替换 JSON 中的 `image`
+和中英文 `imageAlt` 后重新构建即可。图片下方的占位说明位于页面模板中。
+卡片样式位于 `assets/cards.css`，下载文件位于 `assets/resume/liyanyi-resume.pdf`。
 所有新文案和交互使用 HTML 实现，不依赖生图 API。
 版式约定与验证要点见 `docs/design-reference.md`。
 网站不包含 API Key，访问者的浏览器不会调用生图服务。
