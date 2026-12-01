@@ -108,18 +108,6 @@
         {"zh": "独立开发 Python / JavaScript Web 原型，集成 DeepSeek、Seedream、Seedance API，串联脚本、关键帧和视频合成，并实现响应校验、失败重试与任务状态持久化。", "en": "Independently built a Python / JavaScript web prototype integrating DeepSeek, Seedream and Seedance APIs, from scripts to keyframes and video synthesis, with response validation, retries and persistent task state."}
       ],
       "stack": ["Python", "JavaScript", "Knowledge Graph", "AIGC"]
-    },
-    {
-      "name": {"zh": "高速公路事件检测", "en": "Highway Event Detection"},
-      "subtitle": {"zh": "基于无人机视角的实时监测", "en": "Real-time monitoring from a drone perspective"},
-      "role": {"zh": "辽宁省交通管理局合作项目", "en": "Collaboration with Liaoning Traffic Administration"},
-      "date": "2024.01 - 2024.06",
-      "summary": {"zh": "结合 YOLOv8 与 DeepSORT 构建实时交通监测系统，识别逆行、违停等五类异常事件，为交管中心提供实时预警。", "en": "Built a real-time traffic monitoring system with YOLOv8 and DeepSORT to detect five abnormal event types, including wrong-way driving and illegal parking, and send alerts to traffic control."},
-      "details": [
-        {"zh": "引入 GhostConv 剪枝、BiFPN、CBAM 注意力机制，并结合数据增强、权重调整与 SAM，将模型体积压缩 37%，推理延迟降至 18 ms，极端场景召回率超过 93.8%。", "en": "Combined GhostConv pruning, BiFPN and CBAM attention with data augmentation, weight adjustment and SAM, reducing model size by 37% and inference latency to 18 ms, with recall above 93.8% in extreme scenarios."},
-        {"zh": "使用 Vue、FastAPI 与 MySQL 搭建 Web 交互界面和数据存储，投入使用后的故障率低于 3%。", "en": "Built the web interface and data storage with Vue, FastAPI and MySQL; the failure rate remained below 3% after deployment."}
-      ],
-      "stack": ["YOLOv8", "DeepSORT", "Vue", "FastAPI", "MySQL"]
     }
   ],
   "publications": [

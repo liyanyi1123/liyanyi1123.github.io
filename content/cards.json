@@ -57,7 +57,7 @@
     "title": {"zh": "AI 应用开发", "en": "AI Application Development"},
     "subtitle": {"zh": "Python · JavaScript · API 集成", "en": "Python · JavaScript · API integration"},
     "description": {"zh": "把 AI 方案做成可使用的 Web 原型，连接模型接口、前端交互与数据存储，并处理失败重试和任务状态。", "en": "Build usable web prototypes that connect model APIs, user interfaces and data storage, with retries and persistent task state."},
-    "evidence": {"zh": "使用 Python / JavaScript 开发 CultureWeave；在高速公路检测项目中使用 Vue、FastAPI 与 MySQL，接入 YOLOv8 与 DeepSORT。", "en": "Developed CultureWeave in Python and JavaScript, and integrated YOLOv8 and DeepSORT with Vue, FastAPI and MySQL for highway event detection."}
+    "evidence": {"zh": "使用 Python / JavaScript 独立开发 CultureWeave，集成模型 API，实现响应校验、失败重试与任务状态持久化。", "en": "Independently developed CultureWeave in Python and JavaScript, integrating model APIs with response validation, retries and persistent task state."}
   },
   {
     "id": "art-ai",

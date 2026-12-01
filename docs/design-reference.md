@@ -68,3 +68,21 @@ All six illustrations have 1600px and 3200px WebP versions produced locally with
 The contact screen now has matching email, WeChat and Instagram rows. Email opens a mail composer, the phone number remains callable, the copy control copies the supplied WeChat/phone number, and Instagram opens the user-provided `liyanyi1123` profile in a new tab. Contact content and closing text have separate space on mobile.
 
 Validation covers 1440, 1280, 1024, 768, 390 and 320px widths in both languages, including 1x/2x/3x pixel densities. Checks cover four full-height sections, all logos, all internship dialogs, sequential navigation, section highlighting, responsive high-resolution selection, contact links/icons, and the copied clipboard value. No horizontal overflow, clipped text or JavaScript errors were found. Safari and Firefox remain untested.
+
+## Illustrated card section reference lock
+
+The user requested that Skills & Life match the rest of the site while retaining random drawing and flipping, and removed the highway event-detection project. Direct implementation targets the existing illustrated site, using the CultureWeave page's asymmetric composition, the education page's bold black display type, and the former highway page's bouquet illustration. Live Refero tools are unavailable; bundled typography and visual-QA references supplement these concrete user-provided references.
+
+| Decision | Source | Adaptation |
+| --- | --- | --- |
+| Open illustrated canvas | Existing CultureWeave and highway spreads | Place the bouquet illustration directly on the page, beside the card deck |
+| Black display title and quiet body text | Existing education/contact typography | Reuse the same font families, ink and muted text colors |
+| Paper cards with fine outlines | User's retained card interaction and existing paper background | A single active card sits above two paper outlines; remove green, pink and purple card surfaces |
+| Random draw, flip, arrows and discovered count | Existing nine-card behavior | Keep the same data and accessible controls, with one integrated draw area |
+| Remove project content | User instruction | Remove its screen, reading dialog and card evidence; reuse only its illustration |
+
+The section remains unframed and full-width, and the card itself is the only framed interactive object. Illustration colors supply the accents. Mobile puts the illustration before the deck and allows the section to grow without clipping either card face. Existing PDF source content is outside this website-layout change.
+
+Validated on 2026-12-01 with bundled Playwright and local Chrome (Browser plugin not available). Visual/content checks passed at 1920, 1440, 1024, 768, 760, 390 and 320px, in both languages, across all nine front and back faces. Interaction regression also covered 1280 and 1121px: drawing all cards without repetition, previous/next wrapping, keyboard flipping, language persistence, navigation, all six reading dialogs and the original PDF download. The real animated flip was checked with reduced motion disabled. No console errors, horizontal overflow, clipped card content or obsolete project content were found.
+
+The rendered card section matches the locked paper/ink palette, open illustration placement and bold black title. On mobile the layout becomes a continuous illustrated page followed by the deck; the full text remains available. Placeholder hobby images now use neutral paper tones. Safari and Firefox remain untested.

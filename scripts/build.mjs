@@ -24,7 +24,7 @@ const demos = [
 ];
 const demoGallery = `<div class="demo-gallery"><video id="culture-video" controls playsinline preload="none" poster="/demos/culturalweaver/yi-inherit.jpg" width="1878" height="1080" aria-label="CultureWeave project demo"><source src="/demos/culturalweaver/yi-inherit.mp4" type="video/mp4"><a href="/demos/culturalweaver/yi-inherit.mp4">${pair('打开视频','Open video')}</a></video><div class="demo-options" role="group" aria-label="视频选择 / Video selection">${demos.map((demo,index) => `<button type="button" data-demo="${demo.id}" aria-pressed="${index === 0}" aria-controls="culture-video">${pair(demo.zh,demo.en)}</button>`).join('')}</div></div>`;
 const publications = `<section class="reading-publications"><h3>${pair('学术成果','Publications')}</h3>${profile.publications.map(entry => `<article><h4>${text(entry.title)}</h4><p>${text(entry.authorship)} / ${entry.venue} / ${text(entry.status)}</p></article>`).join('')}</section>`;
-const projectDialogs = profile.projects.map((entry,index) => dialog(`project-${index}`, entry.name, index === 0 ? 'cultureweave' : 'highway', `<p class="date">${entry.date}</p><h3>${text(entry.subtitle)}</h3><p class="reading-role">${text(entry.role)}</p><p>${text(entry.summary)}</p>${bullets(entry.details)}<p class="technology-list">${entry.stack.map(escape).join(' / ')}</p>${entry.url ? `<a class="reading-link" href="${entry.url}" target="_blank" rel="noopener noreferrer">${pair('查看 GitHub','View on GitHub')}${icon('arrow-up-right')}</a>${demoGallery}${publications}` : ''}`)).join('');
+const projectDialogs = profile.projects.map((entry,index) => dialog(`project-${index}`, entry.name, 'cultureweave', `<p class="date">${entry.date}</p><h3>${text(entry.subtitle)}</h3><p class="reading-role">${text(entry.role)}</p><p>${text(entry.summary)}</p>${bullets(entry.details)}<p class="technology-list">${entry.stack.map(escape).join(' / ')}</p>${entry.url ? `<a class="reading-link" href="${entry.url}" target="_blank" rel="noopener noreferrer">${pair('查看 GitHub','View on GitHub')}${icon('arrow-up-right')}</a>${demoGallery}${publications}` : ''}`)).join('');
 const experiencePages = profile.experience.map((entry, index) => {
   const previous = index ? `experience-${profile.experience[index - 1].id}` : 'education';
   const next = index < profile.experience.length - 1 ? `experience-${profile.experience[index + 1].id}` : 'portfolio';
@@ -64,11 +64,11 @@ const profileCards = cards.map((card,index) => `<button class="profile-card ${ca
   </span>
 </button>`).join('');
 const skillsSection = `<section class="skills-section" id="skills" data-nav-section aria-labelledby="skills-title">
-  <header class="skills-heading"><p class="section-index">05 / SKILLS & LIFE</p><h2 id="skills-title">${pair('技能与爱好','Skills & Life')}</h2><p>${pair('把想法做成产品，也为生活保留好奇。','Turning ideas into products, and staying curious about life.')}</p></header>
+  <header class="skills-heading"><p class="section-index">05 / LI YANYI</p><h2 id="skills-title">${pair('技能','SKILLS')}<br>${pair('与爱好','& LIFE')}</h2><p>${pair('把想法做成产品，','Turning ideas into products,')}<br>${pair('也为生活保留好奇。','and staying curious about life.')}</p></header>
+  <div class="skills-illustration" aria-hidden="true"><img src="/assets/art/highway-hd-1600.webp" srcset="${artSet('highway')}" sizes="(max-width: 760px) 680px, (max-width: 1600px) 58vw, 928px" width="1600" height="886" alt="" loading="lazy" decoding="async"></div>
   <div class="card-table">
-    <div class="deck-column"><button class="deck-stack" type="button" data-draw aria-label="随机抽取档案卡 / Draw a random profile card" aria-controls="profile-cards" title="抽一张 / Draw a card"><span class="deck-cover"><span class="deck-edition">PERSONAL ARCHIVE / 2026</span><strong>Y</strong><span class="deck-name">MY FILES<span>SKILLS & LIFE</span></span><span class="deck-signature">LI YANYI</span></span></button><p class="deck-count">${pair(`${cardCount('skill')} 张技能 · ${cardCount('hobby')} 张爱好`,`${cardCount('skill')} skills · ${cardCount('hobby')} interests`)}</p><button class="draw-card" type="button" data-draw aria-controls="profile-cards">${pair('随机抽一张','Draw a card')}${icon('arrow-up-right')}</button><p class="deck-discovered">${pair('已探索','Explored')} <span data-discovered>1</span> / ${cards.length}</p></div>
-    <div class="drawn-column"><div class="profile-cards" id="profile-cards">${profileCards}</div><div class="card-pagination"><button class="icon-button previous-card" type="button" aria-label="上一张 / Previous card" title="上一张 / Previous card">${icon('arrow-down')}</button><output class="card-position"><span data-card-position>01</span><span class="page-divider" aria-hidden="true"></span><span>${String(cards.length).padStart(2,'0')}</span></output><button class="icon-button next-card" type="button" aria-label="下一张 / Next card" title="下一张 / Next card">${icon('arrow-down')}</button></div></div>
-  </div><p class="visually-hidden card-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="drawn-column"><div class="profile-cards" id="profile-cards">${profileCards}</div><div class="card-pagination"><button class="icon-button previous-card" type="button" aria-label="上一张 / Previous card" title="上一张 / Previous card">${icon('arrow-down')}</button><button class="draw-card" type="button" data-draw aria-controls="profile-cards">${pair('抽一张','Draw a card')}${icon('arrow-up-right')}</button><button class="icon-button next-card" type="button" aria-label="下一张 / Next card" title="下一张 / Next card">${icon('arrow-down')}</button></div><div class="deck-footer"><output class="card-position"><span data-card-position>01</span><span class="page-divider" aria-hidden="true">/</span><span>${String(cards.length).padStart(2,'0')}</span></output><p class="deck-discovered">${pair('已探索','Explored')} <span data-discovered>1</span> / ${cards.length}</p></div></div>
+  </div><p class="deck-count">${pair(`${cardCount('skill')} 张技能 · ${cardCount('hobby')} 张爱好`,`${cardCount('skill')} skills · ${cardCount('hobby')} interests`)}</p><p class="visually-hidden card-status" role="status" aria-live="polite" aria-atomic="true"></p>
 </section>`;
 
 const html = `<!doctype html>
@@ -129,12 +129,6 @@ const html = `<!doctype html>
       <h2 class="culture-title" id="cultureweave-title"><span>CULTURE</span><strong>WEAVE</strong></h2>
       <div class="culture-note"><h3>${pair('文化叙事','Cultural stories')}<br>${pair('可控生成','Guided creation')}</h3><p>${pair('用知识图谱连接文化与生成式 AI。独立构建从脚本、图像到视频的创作流程，让文化表达有迹可循。','Connecting cultural knowledge with generative AI. An independently built workflow from scripts to images and video, with traceable cultural sources.')}</p>${openReading('project-0','项目与视频','Project & films','play')}</div>
     </section>
-    <section class="spread highway" id="highway" aria-labelledby="highway-title">
-      ${art('highway','手捧花束的手绘女孩 / A hand-drawn girl holding a bouquet')}
-      <div class="highway-note"><h2 id="highway-title">${pair('高速公路','Highway event')}<br>${pair('事件检测','detection')}</h2><p>${pair('从无人机视角出发，识别逆行、违停等五类异常事件。结合 YOLOv8 与 DeepSORT，将实时检测变成交管中心的及时预警。','Detecting five traffic-event types from a drone perspective. Combining YOLOv8 and DeepSORT to turn real-time detection into timely alerts.')}</p>${openReading('project-1','项目详情','Project details')}</div>
-      <span class="project-part" aria-hidden="true">Part.</span><span class="project-number" aria-hidden="true">02</span>
-      <p class="highway-caption">${pair('18 ms 推理延迟','18 ms inference latency')}<br>${pair('极端场景召回率 >93.8%','>93.8% recall in extreme scenarios')}</p>
-    </section>
     </div>
     ${skillsSection}
     <section class="spread contact" id="contact" data-nav-section aria-labelledby="contact-title">
@@ -159,4 +153,4 @@ const html = `<!doctype html>
 </body>
 </html>`;
 await writeFile(new URL('index.html', root), html);
-console.log(`Built five illustrated spreads, four internship pages, ${cards.length} profile cards and seven bilingual reading dialogs.`);
+console.log(`Built four illustrated spreads, four internship pages, ${cards.length} illustrated profile cards and ${1 + profile.experience.length + profile.projects.length} bilingual reading dialogs.`);
