@@ -45,7 +45,8 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let currentPage = 0;
   let pageDestination = null;
-  let destinationDeadline = 0;
+  let slideFrame = 0;
+  let arrivalAnimation = null;
   let navigationFrame = false;
   function updateNavigation() {
     navigationFrame = false;
@@ -67,7 +68,6 @@
     pagePosition.textContent = String(currentPage + 1).padStart(2, '0');
     previousPage.disabled = currentPage === 0;
     nextPage.disabled = currentPage === pageScreens.length - 1;
-    if (pageDestination && Math.abs(pageDestination.getBoundingClientRect().top - 88) < 2) pageDestination = null;
   }
   function scheduleNavigation() {
     if (navigationFrame) return;
@@ -83,19 +83,61 @@
     const target = document.getElementById(hash.slice(1));
     return target?.closest('.page-screen') || target?.querySelector('.page-screen');
   }
+  function pageTop(screen) {
+    const headerSpace = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    return Math.max(0, Math.min(root.scrollHeight - innerHeight,
+      screen.getBoundingClientRect().top + window.scrollY - headerSpace));
+  }
+  function clearPageAnimation() {
+    cancelAnimationFrame(slideFrame);
+    slideFrame = 0;
+    arrivalAnimation?.cancel();
+    arrivalAnimation = null;
+    pageDestination?.classList.remove('page-arriving');
+  }
+  function finishPageSlide() {
+    const screen = pageDestination;
+    clearPageAnimation();
+    if (screen) window.scrollTo({ top: pageTop(screen), behavior: 'instant' });
+    pageDestination = null;
+    root.classList.remove('is-page-sliding');
+    scheduleNavigation();
+  }
   function goToScreen(screen, hash, pushHistory = true, instant = false) {
     if (!screen) return;
     closeMenu();
+    clearPageAnimation();
     pageDestination = screen;
-    destinationDeadline = performance.now() + 2000;
     if (pushHistory && window.location.hash !== hash) history.pushState(null, '', hash);
-    const headerSpace = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-    window.scrollTo({
-      top: screen.getBoundingClientRect().top + window.scrollY - headerSpace,
-      behavior: instant || reducedMotion.matches ? 'instant' : 'smooth'
-    });
-    scheduleNavigation();
+    const startY = window.scrollY;
+    const distance = pageTop(screen) - startY;
+    if (instant || reducedMotion.matches || Math.abs(distance) < 2) {
+      finishPageSlide();
+      return;
+    }
+    // Keep native snapping from overriding intermediate animation frames.
+    root.classList.add('is-page-sliding');
+    const duration = Math.min(1000, 600 + Math.sqrt(Math.abs(distance) / innerHeight) * 220);
+    screen.classList.add('page-arriving');
+    arrivalAnimation = screen.firstElementChild.animate([
+      { transform: `translate3d(0, ${Math.sign(distance) * 24}px, 0)`, opacity: .88 },
+      { transform: 'translate3d(0, 0, 0)', opacity: 1 }
+    ], { duration: 480, delay: duration - 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+    let startedAt;
+    function slide(now) {
+      startedAt ??= now;
+      const progress = Math.min(1, (now - startedAt) / duration);
+      // Zero velocity and acceleration at each end keep the landing gentle.
+      const eased = progress * progress * progress * (progress * (progress * 6 - 15) + 10);
+      window.scrollTo({ top: startY + distance * eased, behavior: 'instant' });
+      if (progress < 1) slideFrame = requestAnimationFrame(slide);
+      else finishPageSlide();
+    }
+    slideFrame = requestAnimationFrame(slide);
   }
+  window.addEventListener('resize', () => { if (pageDestination) finishPageSlide(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && pageDestination) finishPageSlide(); });
+  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches && pageDestination) finishPageSlide(); });
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     if (link.hasAttribute('data-close') || link.classList.contains('skip-link')) return;
     link.addEventListener('click', event => {
@@ -107,7 +149,8 @@
     });
   });
   function stepPage(direction) {
-    const screen = pageScreens[currentPage + direction];
+    const index = pageDestination ? pageScreens.indexOf(pageDestination) : currentPage;
+    const screen = pageScreens[index + direction];
     if (screen) goToScreen(screen, `#${screen.dataset.page}`);
   }
   previousPage.addEventListener('click', () => stepPage(-1));
@@ -125,7 +168,6 @@
     if (event.ctrlKey || event.defaultPrevented || document.body.classList.contains('dialog-open') ||
         menu.contains(event.target) || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
     const now = performance.now();
-    if (now > destinationDeadline) pageDestination = null;
     if (now - lastWheelAt > 180) {
       wheelDistance = 0;
       wheelUsed = false;

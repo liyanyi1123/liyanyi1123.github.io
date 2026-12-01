@@ -1,4 +1,6 @@
 :root { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+:root.is-page-sliding { scroll-snap-type: none; scroll-behavior: auto; }
+.page-arriving > section { will-change: transform, opacity; }
 body::before {
   content: "";
   position: fixed;
