@@ -38,13 +38,25 @@
 
   const navLinks = [...menu.querySelectorAll('a')];
   const navSections = [...document.querySelectorAll('[data-nav-section]')];
+  const pageScreens = [...document.querySelectorAll('.page-screen')];
+  const previousPage = document.querySelector('.previous-page');
+  const nextPage = document.querySelector('.next-page');
+  const pagePosition = document.querySelector('[data-page-position]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let currentPage = 0;
+  let pageDestination = null;
+  let destinationDeadline = 0;
   let navigationFrame = false;
   function updateNavigation() {
     navigationFrame = false;
     const boundary = document.querySelector('.site-tools').getBoundingClientRect().bottom + 80;
     let active = navSections[0];
     navSections.forEach(section => {
-      if (section.getBoundingClientRect().top <= boundary) active = section;
+      const start = section.closest('.page-screen') || section;
+      if (start.getBoundingClientRect().top <= boundary) active = section;
+    });
+    pageScreens.forEach((screen, index) => {
+      if (screen.getBoundingClientRect().top <= boundary) currentPage = index;
     });
     // The final section may be too short to reach the header's scroll boundary.
     if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) active = navSections.at(-1);
@@ -52,6 +64,10 @@
       if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    pagePosition.textContent = String(currentPage + 1).padStart(2, '0');
+    previousPage.disabled = currentPage === 0;
+    nextPage.disabled = currentPage === pageScreens.length - 1;
+    if (pageDestination && Math.abs(pageDestination.getBoundingClientRect().top - 88) < 2) pageDestination = null;
   }
   function scheduleNavigation() {
     if (navigationFrame) return;
@@ -62,6 +78,122 @@
   window.addEventListener('resize', scheduleNavigation);
   window.addEventListener('pageshow', scheduleNavigation);
   scheduleNavigation();
+
+  function screenForHash(hash) {
+    const target = document.getElementById(hash.slice(1));
+    return target?.closest('.page-screen') || target?.querySelector('.page-screen');
+  }
+  function goToScreen(screen, hash, pushHistory = true, instant = false) {
+    if (!screen) return;
+    closeMenu();
+    pageDestination = screen;
+    destinationDeadline = performance.now() + 2000;
+    if (pushHistory && window.location.hash !== hash) history.pushState(null, '', hash);
+    const headerSpace = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    window.scrollTo({
+      top: screen.getBoundingClientRect().top + window.scrollY - headerSpace,
+      behavior: instant || reducedMotion.matches ? 'instant' : 'smooth'
+    });
+    scheduleNavigation();
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    if (link.hasAttribute('data-close') || link.classList.contains('skip-link')) return;
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const screen = screenForHash(link.hash);
+      if (!screen) return;
+      event.preventDefault();
+      goToScreen(screen, link.hash);
+    });
+  });
+  function stepPage(direction) {
+    const screen = pageScreens[currentPage + direction];
+    if (screen) goToScreen(screen, `#${screen.dataset.page}`);
+  }
+  previousPage.addEventListener('click', () => stepPage(-1));
+  nextPage.addEventListener('click', () => stepPage(1));
+  document.querySelectorAll('[data-page-target]').forEach(button => button.addEventListener('click', () => {
+    const screen = pageScreens.find(item => item.dataset.page === button.dataset.pageTarget);
+    goToScreen(screen, `#${button.dataset.pageTarget}`);
+  }));
+
+  let lastWheelAt = 0;
+  let wheelDistance = 0;
+  let wheelUsed = false;
+  let readingGesture = false;
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.defaultPrevented || document.body.classList.contains('dialog-open') ||
+        menu.contains(event.target) || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    const now = performance.now();
+    if (now > destinationDeadline) pageDestination = null;
+    if (now - lastWheelAt > 180) {
+      wheelDistance = 0;
+      wheelUsed = false;
+      readingGesture = false;
+    }
+    lastWheelAt = now;
+    const direction = Math.sign(event.deltaY);
+    const bounds = pageScreens[currentPage].getBoundingClientRect();
+    const remaining = direction > 0 ? bounds.bottom - innerHeight : 88 - bounds.top;
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+    if (pageDestination || wheelUsed) {
+      event.preventDefault();
+      return;
+    }
+    // Long screens remain readable before the next gesture turns the page.
+    if (remaining > 2) {
+      readingGesture = true;
+      if (Math.abs(delta) > remaining) {
+        event.preventDefault();
+        window.scrollBy({ top: direction * remaining, behavior: 'instant' });
+      }
+      return;
+    }
+    const target = pageScreens[currentPage + direction];
+    if (!target) return;
+    event.preventDefault();
+    if (readingGesture) return;
+    wheelDistance += delta;
+    if (Math.abs(wheelDistance) < 40) return;
+    wheelUsed = true;
+    const hash = `#${target.dataset.page}`;
+    history.replaceState(null, '', hash);
+    goToScreen(target, hash, false);
+  }, { passive: false });
+
+  let touchStart = null;
+  window.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1 || document.body.classList.contains('dialog-open') || menu.contains(event.target)) {
+      touchStart = null;
+      return;
+    }
+    const bounds = pageScreens[currentPage].getBoundingClientRect();
+    touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY, index: currentPage,
+      atTop: bounds.top >= 86, atBottom: bounds.bottom <= innerHeight + 2 };
+  }, { passive: true });
+  window.addEventListener('touchend', event => {
+    if (!touchStart || !event.changedTouches.length) return;
+    const start = touchStart;
+    touchStart = null;
+    const delta = start.y - event.changedTouches[0].clientY;
+    const horizontal = start.x - event.changedTouches[0].clientX;
+    if (Math.abs(delta) < 50 || Math.abs(delta) <= Math.abs(horizontal)) return;
+    const direction = Math.sign(delta);
+    if (direction > 0 ? !start.atBottom : !start.atTop) return;
+    const target = pageScreens[start.index + direction];
+    if (!target) return;
+    const hash = `#${target.dataset.page}`;
+    history.replaceState(null, '', hash);
+    goToScreen(target, hash, false);
+  }, { passive: true });
+  window.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
+  window.addEventListener('popstate', () => {
+    const hash = window.location.hash || '#introduction';
+    goToScreen(screenForHash(hash), hash, false, true);
+  });
+  window.addEventListener('load', () => {
+    if (window.location.hash) goToScreen(screenForHash(window.location.hash), window.location.hash, false, true);
+  }, { once: true });
 
   const cards = [...document.querySelectorAll('.profile-card')];
   const position = document.querySelector('[data-card-position]');

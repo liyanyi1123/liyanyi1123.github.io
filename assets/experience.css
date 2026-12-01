@@ -17,22 +17,22 @@
 .experience-page-number { position: absolute; left: 20%; top: 21%; font-size: 112px; line-height: 1; font-weight: 400; }
 .experience-page-label { position: absolute; left: 23%; top: 54%; font: 900 38px/1.2 var(--display); }
 .experience-copy { grid-column: 2; width: 100%; max-width: 620px; padding-left: 42px; }
-.experience-kicker { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); margin-bottom: 28px; }
+.experience-kicker { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
 .experience-kicker > span:last-child { font-variant-numeric: tabular-nums; }
 .company-heading { display: flex; align-items: center; gap: 18px; }
 .company-logo { width: 52px; height: 52px; flex: 0 0 52px; object-fit: contain; }
 .company-heading h2 { font: 800 42px/1.18 var(--display); overflow-wrap: anywhere; }
-.experience-team { margin-top: 17px; font-size: 16px; }
-.experience-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 10px; font-size: 13px; }
-.experience-meta .date { font-size: 12px; }
-.experience-summary { margin-top: 33px; font-size: 16px; line-height: 1.85; color: #57524f; }
+.experience-team { margin-top: 17px; font-size: 18px; }
+.experience-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 10px; font-size: 15px; }
+.experience-meta .date { font-size: 14px; }
+.experience-summary { margin-top: 33px; font-size: 18px; line-height: 1.85; color: #57524f; }
 .experience-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 30px 0 20px; padding-top: 25px; border-top: 1px solid #ded5cf; }
 .experience-metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 9px; }
-.experience-metrics dt { font-size: 12px; line-height: 1.5; color: #706660; }
+.experience-metrics dt { font-size: 14px; line-height: 1.5; color: #706660; }
 .experience-metrics dd { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 600; }
-.experience-copy > .reading-link { font-size: 13px; }
+.experience-copy > .reading-link { font-size: 15px; }
 .experience-pagination { display: flex; justify-content: flex-end; align-items: center; gap: 22px; margin-top: 22px; }
-.experience-pagination > span { font-size: 11px; font-variant-numeric: tabular-nums; color: #706660; }
+.experience-pagination > span { font-size: 13px; font-variant-numeric: tabular-nums; color: #706660; }
 .experience-pagination > span > span { margin-inline: 10px; color: #b2a49b; }
 .experience-pagination .icon-button { border-radius: 50%; }
 .experience-pagination .icon-button:hover { background: #eee5e0; }
@@ -43,8 +43,8 @@
 .contact-channel { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 46px; color: var(--ink); }
 .contact-channel > img { width: 22px; height: 22px; }
 .contact-channel > span { display: block; min-width: 0; }
-.contact-label { display: block; font-size: 10px; line-height: 1.5; color: var(--muted); }
-.contact-value { display: block; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.contact-label { display: block; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.contact-value { display: block; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
 .contact-phone-value { display: flex; align-items: center; gap: 7px; }
 .contact-phone-value .copy-phone { flex: 0 0 28px; width: 28px; height: 28px; }
 a.contact-channel:hover .contact-value { text-decoration: underline; text-underline-offset: 4px; }
@@ -57,12 +57,12 @@ a.contact-channel:hover .contact-value { text-decoration: underline; text-underl
   .company-logo { width: 44px; height: 44px; flex-basis: 44px; }
   .experience-page-number { font-size: 96px; left: 15%; }
   .experience-page-label { font-size: 27px; left: 14%; }
-  .experience-summary { font-size: 14px; }
+  .experience-summary { font-size: 16px; }
   .experience-metrics dd { font-size: 34px; }
   .contact-info { top: 30%; width: 30%; }
   .contact-channels { gap: 9px; margin-top: 16px; }
   .contact-channel { gap: 9px; }
-  .contact-value { font-size: 14px; }
+  .contact-value { font-size: 16px; }
 }
 
 @media (max-width: 760px) {
@@ -76,19 +76,19 @@ a.contact-channel:hover .contact-value { text-decoration: underline; text-underl
   .company-heading { gap: 14px; }
   .company-heading h2 { font-size: 31px; }
   .company-logo { width: 42px; height: 42px; flex-basis: 42px; }
-  .experience-team { font-size: 14px; margin-top: 14px; }
-  .experience-meta { font-size: 12px; gap: 8px 15px; }
-  .experience-meta .date { font-size: 11px; }
-  .experience-summary { font-size: 14px; margin-top: 24px; line-height: 1.8; }
+  .experience-team { font-size: 16px; margin-top: 14px; }
+  .experience-meta { font-size: 14px; gap: 8px 15px; }
+  .experience-meta .date { font-size: 13px; }
+  .experience-summary { font-size: 16px; margin-top: 24px; line-height: 1.8; }
   .experience-metrics { margin-block: 24px 16px; padding-top: 22px; gap: 18px; }
   .experience-metrics dd { font-size: 34px; }
-  .experience-metrics dt { font-size: 11px; }
+  .experience-metrics dt { font-size: 13px; }
   .experience-pagination { margin-top: 14px; }
   .contact { height: 1040px; }
   .contact-info { top: 640px; width: 88%; }
   .contact-channels { gap: 13px; margin-top: 19px; }
   .contact-channel { gap: 12px; }
-  .contact-value { font-size: 16px; }
+  .contact-value { font-size: 18px; }
   .contact .closing { top: 960px; }
 }
 

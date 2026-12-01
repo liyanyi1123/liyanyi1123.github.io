@@ -7,6 +7,11 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;',
 const text = value => `<span class="lang-zh" lang="zh-CN">${escape(value.zh)}</span><span class="lang-en" lang="en">${escape(value.en)}</span>`;
 const pair = (zh, en) => text({ zh, en });
 const icon = name => `<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#icon-${name}"></use></svg>`;
+const pageIds = ['introduction', 'education', ...profile.experience.map(entry => `experience-${entry.id}`), 'cultureweave', 'skills', 'contact'];
+const pageFooter = id => {
+  const index = pageIds.indexOf(id);
+  return `<nav class="page-footer" aria-label="页面切换 / Page navigation"><button class="icon-button previous-screen" type="button" data-page-target="${pageIds[Math.max(0, index - 1)]}" aria-label="上一屏 / Previous page" title="上一屏 / Previous page" ${index === 0 ? 'disabled' : ''}>${icon('arrow-down')}</button><span class="page-progress"><span>${String(index + 1).padStart(2, '0')}</span><span>/</span><span>${String(pageIds.length).padStart(2, '0')}</span></span><button class="icon-button next-screen" type="button" data-page-target="${pageIds[Math.min(pageIds.length - 1, index + 1)]}" aria-label="下一屏 / Next page" title="下一屏 / Next page" ${index === pageIds.length - 1 ? 'disabled' : ''}>${icon('arrow-down')}</button></nav>`;
+};
 const languageSwitch = () => `<div class="language-switch" role="group" aria-label="语言 / Language"><button type="button" data-language="zh" aria-pressed="true">中</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div>`;
 const openReading = (id, zh = '展开阅读', en = 'Read more', symbol = 'arrow-up-right') => `<button class="reading-link" type="button" data-dialog="${id}" aria-haspopup="dialog">${pair(zh, en)}${icon(symbol)}</button>`;
 const artSizes = '(max-width: 760px) 930px, (max-width: 1600px) 100vw, 1600px';
@@ -28,7 +33,7 @@ const projectDialogs = profile.projects.map((entry,index) => dialog(`project-${i
 const experiencePages = profile.experience.map((entry, index) => {
   const previous = index ? `experience-${profile.experience[index - 1].id}` : 'education';
   const next = index < profile.experience.length - 1 ? `experience-${profile.experience[index + 1].id}` : 'portfolio';
-  return `<section class="experience-page" id="experience-${entry.id}" aria-labelledby="experience-${entry.id}-title">
+  return `<div class="page-screen" data-page="experience-${entry.id}"><section class="experience-page" id="experience-${entry.id}" aria-labelledby="experience-${entry.id}-title">
     <div class="experience-visual" aria-hidden="true"><img class="spread-art" src="/assets/art/experience-portrait-hd-1600.webp" width="1600" height="1581" alt="" loading="lazy" decoding="async"><span class="experience-page-number">${String(index + 1).padStart(2, '0')}</span><p class="experience-page-label">${pair('工作经历','EXPERIENCE')}</p></div>
     <article class="experience-copy">
       <p class="experience-kicker">${pair('实习经历','INTERNSHIP')} <span>${String(index + 1).padStart(2, '0')} / 04</span></p>
@@ -40,7 +45,7 @@ const experiencePages = profile.experience.map((entry, index) => {
       ${openReading(`experience-${index}`, '完整经历', 'Full experience')}
       <nav class="experience-pagination" aria-label="实习经历翻页 / Internship pages"><a class="icon-button previous-experience" href="#${previous}" aria-label="上一页 / Previous page" title="上一页 / Previous page">${icon('arrow-down')}</a><span>${String(index + 1).padStart(2, '0')} <span aria-hidden="true">/</span> 04</span><a class="icon-button next-experience" href="#${next}" aria-label="下一页 / Next page" title="下一页 / Next page">${icon('arrow-down')}</a></nav>
     </article>
-  </section>`;
+  </section>${pageFooter(`experience-${entry.id}`)}</div>`;
 }).join('');
 const educationTiles = profile.education.map((entry,index) => `<article class="school school-${index}"><h3>${text(entry.school)}</h3><p class="date">${entry.date}</p><p>${text(entry.degree)}</p>${index === 1 ? openReading('education-reading', '课程与荣誉', 'Coursework & awards') : ''}</article>`).join('');
 const navItems = [
@@ -63,13 +68,13 @@ const profileCards = cards.map((card,index) => `<button class="profile-card ${ca
     </span>
   </span>
 </button>`).join('');
-const skillsSection = `<section class="skills-section" id="skills" data-nav-section aria-labelledby="skills-title">
+const skillsSection = `<div class="page-screen" data-page="skills"><section class="skills-section" id="skills" data-nav-section aria-labelledby="skills-title">
   <header class="skills-heading"><p class="section-index">05 / LI YANYI</p><h2 id="skills-title">${pair('技能','SKILLS')}<br>${pair('与爱好','& LIFE')}</h2><p>${pair('把想法做成产品，','Turning ideas into products,')}<br>${pair('也为生活保留好奇。','and staying curious about life.')}</p></header>
   <div class="skills-illustration" aria-hidden="true"><img src="/assets/art/highway-hd-1600.webp" srcset="${artSet('highway')}" sizes="(max-width: 760px) 680px, (max-width: 1600px) 58vw, 928px" width="1600" height="886" alt="" loading="lazy" decoding="async"></div>
   <div class="card-table">
     <div class="drawn-column"><div class="profile-cards" id="profile-cards">${profileCards}</div><div class="card-pagination"><button class="icon-button previous-card" type="button" aria-label="上一张 / Previous card" title="上一张 / Previous card">${icon('arrow-down')}</button><button class="draw-card" type="button" data-draw aria-controls="profile-cards">${pair('抽一张','Draw a card')}${icon('arrow-up-right')}</button><button class="icon-button next-card" type="button" aria-label="下一张 / Next card" title="下一张 / Next card">${icon('arrow-down')}</button></div><div class="deck-footer"><output class="card-position"><span data-card-position>01</span><span class="page-divider" aria-hidden="true">/</span><span>${String(cards.length).padStart(2,'0')}</span></output><p class="deck-discovered">${pair('已探索','Explored')} <span data-discovered>1</span> / ${cards.length}</p></div></div>
   </div><p class="deck-count">${pair(`${cardCount('skill')} 张技能 · ${cardCount('hobby')} 张爱好`,`${cardCount('skill')} skills · ${cardCount('hobby')} interests`)}</p><p class="visually-hidden card-status" role="status" aria-live="polite" aria-atomic="true"></p>
-</section>`;
+</section>${pageFooter('skills')}</div>`;
 
 const html = `<!doctype html>
 <html lang="zh-CN" data-language="zh">
@@ -91,6 +96,7 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/cards.css">
   <link rel="stylesheet" href="/assets/experience.css">
+  <link rel="stylesheet" href="/assets/pages.css">
   <script>try{const language=localStorage.getItem('language')==='en'?'en':'zh';document.documentElement.dataset.language=language;document.documentElement.lang=language==='en'?'en':'zh-CN';}catch{}</script>
   <script src="/assets/site.js" defer></script>
 </head>
@@ -106,6 +112,7 @@ const html = `<!doctype html>
   </defs></svg>
   <header class="site-tools"><a class="site-brand" href="#introduction" aria-label="李彦毅 · Li Yanyi"><span class="brand-mark" aria-hidden="true">Y</span><span>LI YANYI</span></a><nav id="site-nav" aria-label="主导航 / Main navigation">${navItems.map(([id,zh,en],index) => `<a class="nav-link" href="#${id}" ${index === 0 ? 'aria-current="location"' : ''}>${pair(zh,en)}</a>`).join('')}</nav><div class="header-actions">${languageSwitch()}<a class="resume-download" href="/assets/resume/liyanyi-resume.pdf" download="Li-Yanyi-Resume.pdf" aria-label="下载中文简历 PDF / Download resume in Chinese" title="下载中文简历 PDF / Download resume in Chinese"><span>${pair('下载简历','Resume')}</span>${icon('arrow-down')}</a><button class="icon-button menu-toggle" type="button" aria-label="目录 / Menu" aria-controls="site-nav" aria-expanded="false" title="目录 / Menu">${icon('menu')}</button></div></header>
   <main id="main">
+    <div class="page-screen" data-page="introduction">
     <section class="spread introduction" id="introduction" data-nav-section aria-labelledby="introduction-title">
       ${art('introduction','闭眼托腮的手绘女孩 / A hand-drawn girl resting her face in her hands',true)}
       <a class="cover-wordmark" href="#introduction" aria-label="李彦毅 · Li Yanyi">LI<br>YANYI</a>
@@ -115,22 +122,28 @@ const html = `<!doctype html>
       <p class="cover-role">${pair('AI 产品','AI & Data')}<br>${pair('数据产品','Products')}</p>
       <div class="cover-note"><p>${text(profile.intro)}</p><a class="reading-link" href="#education">${pair('认识一下','Meet Li Yanyi')}${icon('arrow-down')}</a></div>
     </section>
+    ${pageFooter('introduction')}</div>
+    <div class="page-screen" data-page="education">
     <section class="spread education" id="education" data-nav-section aria-labelledby="education-title">
       ${art('education','红发女孩与两个人物小插画 / A red-haired girl and two small illustrated figures')}
       <h2 class="education-title vertical-title" id="education-title">${pair('教育背景','EDUCATION')}</h2>
       ${educationTiles}
       <div class="education-note"><h3>${pair('学无止境','LEARN')}</h3><p>${pair('从信息工程到人工智能，关注技术如何走进真实场景。让每一次学习，成为下一次创造的起点。','From information engineering to artificial intelligence. Exploring how technology works in the real world, and turning each new lesson into something to build.')}</p></div>
     </section>
+    ${pageFooter('education')}</div>
     <div id="experience" data-nav-section>${experiencePages}</div>
     <div id="portfolio" data-nav-section>
+    <div class="page-screen" data-page="cultureweave">
     <section class="spread cultureweave" id="cultureweave" aria-labelledby="cultureweave-title">
       ${art('cultureweave','蓝黄雨伞下的手绘女孩 / A hand-drawn girl beneath a blue and yellow umbrella')}
       <span class="project-monogram monogram" aria-hidden="true">Y</span>
       <h2 class="culture-title" id="cultureweave-title"><span>CULTURE</span><strong>WEAVE</strong></h2>
       <div class="culture-note"><h3>${pair('文化叙事','Cultural stories')}<br>${pair('可控生成','Guided creation')}</h3><p>${pair('用知识图谱连接文化与生成式 AI。独立构建从脚本、图像到视频的创作流程，让文化表达有迹可循。','Connecting cultural knowledge with generative AI. An independently built workflow from scripts to images and video, with traceable cultural sources.')}</p>${openReading('project-0','项目与视频','Project & films','play')}</div>
     </section>
+    ${pageFooter('cultureweave')}</div>
     </div>
     ${skillsSection}
+    <div class="page-screen" data-page="contact">
     <section class="spread contact" id="contact" data-nav-section aria-labelledby="contact-title">
       ${art('contact','抱着猫的短发女孩 / A short-haired girl holding a cat')}
       <h2 class="contact-title" id="contact-title">${pair('保持','LET’S')}<br>${pair('联系','TALK')}</h2>
@@ -146,7 +159,9 @@ const html = `<!doctype html>
       <a class="contact-mark monogram" href="#introduction" aria-label="返回首页 / Back to introduction" title="返回首页 / Back to introduction">Y</a>
       <div class="closing"><p>${pair('期待与你相识','GO STRAIGHT')}</p><strong>${pair('谢谢','THANKS')}</strong></div>
     </section>
+    ${pageFooter('contact')}</div>
   </main>
+  <nav class="page-switcher" aria-label="页面切换 / Page navigation"><button class="icon-button previous-page" type="button" aria-label="上一屏 / Previous page" title="上一屏 / Previous page" disabled>${icon('arrow-down')}</button><output class="page-progress" aria-live="polite" aria-atomic="true"><span data-page-position>01</span><span aria-hidden="true">/</span><span>09</span></output><button class="icon-button next-page" type="button" aria-label="下一屏 / Next page" title="下一屏 / Next page">${icon('arrow-down')}</button></nav>
   ${dialog('education-reading', {zh:'教育背景',en:'Education'}, 'education', educationBody)}
   ${experienceDialogs}
   ${projectDialogs}

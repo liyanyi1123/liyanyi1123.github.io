@@ -86,3 +86,15 @@ The section remains unframed and full-width, and the card itself is the only fra
 Validated on 2026-12-01 with bundled Playwright and local Chrome (Browser plugin not available). Visual/content checks passed at 1920, 1440, 1024, 768, 760, 390 and 320px, in both languages, across all nine front and back faces. Interaction regression also covered 1280 and 1121px: drawing all cards without repetition, previous/next wrapping, keyboard flipping, language persistence, navigation, all six reading dialogs and the original PDF download. The real animated flip was checked with reduced motion disabled. No console errors, horizontal overflow, clipped card content or obsolete project content were found.
 
 The rendered card section matches the locked paper/ink palette, open illustration placement and bold black title. On mobile the layout becomes a continuous illustrated page followed by the deck; the full text remains available. Placeholder hobby images now use neutral paper tones. Safari and Firefox remain untested.
+
+## Larger text and vertical page transitions
+
+The user requested a 2px increase for body text, followed by explicitly selecting vertical full-screen transitions. Body paragraphs, card descriptions, supporting labels and contact values now use the larger sizes; display headings retain their established hierarchy. Small-screen school spacing, the introduction note position, project flow height and card height accommodate the larger text.
+
+Each of the nine existing screens has a viewport-height outer wrapper. The illustration keeps its own aspect ratio and composition within that wrapper. Native CSS scroll snapping and smooth scrolling provide the vertical transition. One wheel gesture turns one page; oversized screens retain internal reading space, and a new gesture at the boundary advances. Navigation links and previous/next page controls use the same screen targets. Deep links, browser history and reading dialogs retain their behavior. Reduced-motion preferences remove animated scrolling.
+
+Desktop page controls sit at the bottom right. On mobile, each screen ends with its own controls, preserving an unobstructed reading area for the larger text and contact links.
+
+The existing illustrated layouts are the visual target. Refero's motion reference supplies continuity, directional movement and reduced-motion rules. No looping decoration or new illustration assets are introduced.
+
+Validated with local Chrome on 2026-12-01: page transitions at 1440, 1024, 768, 390 and 320px; wheel gestures, actual touch input, navigation, history, deep links, dialogs, intermediate animation frames and reduced motion all passed. Larger text was checked in both languages from 320 to 1920px, including every card face. The final layout passed desktop/mobile card and typography regression checks, with no console errors, horizontal overflow or text clipping. Mobile contact controls were visually inspected for obstruction. Safari and Firefox remain untested.

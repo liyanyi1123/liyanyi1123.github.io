@@ -1,0 +1,39 @@
+:root { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+.page-screen {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - 88px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #fdf9f7;
+}
+.page-screen[data-page="introduction"],
+.page-screen[data-page="education"] { background: var(--paper); }
+.page-screen[data-page="skills"] { background: #fcf9f8; }
+.page-switcher, .page-footer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #ded9d2;
+  border-radius: 6px;
+  background: #fcfbf9f5;
+}
+.page-switcher { position: fixed; right: 18px; bottom: 16px; z-index: 8; }
+.page-footer { display: none; }
+.page-switcher .icon-button, .page-footer .icon-button { width: 36px; height: 36px; }
+.previous-page .icon, .previous-screen .icon { transform: rotate(180deg); }
+.page-switcher .icon-button:hover:not(:disabled), .page-footer .icon-button:hover:not(:disabled) { background: #eeeae5; border-radius: 3px; }
+.page-switcher .icon-button:disabled, .page-footer .icon-button:disabled { opacity: .25; cursor: default; }
+.page-progress { display: flex; gap: 8px; padding-inline: 5px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.page-progress > span:nth-child(2) { color: var(--muted); }
+.dialog-open .page-switcher { visibility: hidden; }
+@media (max-width: 760px) {
+  .page-screen { display: block; padding-bottom: 20px; }
+  .page-switcher { display: none; }
+  .page-footer { display: flex; width: max-content; margin: 12px 18px 16px auto; }
+  .experience-pagination { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
