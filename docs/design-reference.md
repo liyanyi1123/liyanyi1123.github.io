@@ -1,5 +1,7 @@
 # Illustrated portfolio reference lock
 
+The current implementation includes the later user-requested four internship screens, local super-resolution artwork, and icon-based contact links. These updates supersede the original single-screen experience layout described in the initial reference ledger below.
+
 The six user-supplied poster references are the implementation target, in their supplied order.
 
 | Screen | Content | Composition to preserve |
@@ -19,7 +21,7 @@ Intentional adaptations: original branding becomes Li Yanyi; sample text becomes
 
 Verification targets: illustration placement; heading position/weight/size; vertical type; background colors; whitespace and text column widths; all six screens; English wrapping; phone overflow; dialog keyboard behavior; language persistence; working video playback and contact actions.
 
-## Fidelity and verification ledger
+## Initial fidelity and verification ledger
 
 Reviewed on 2026-12-01 against all six supplied references, including actual browser screenshots of every screen.
 
@@ -54,3 +56,15 @@ The later user-supplied screenshot adds persistent navigation, a resume download
 The original screenshot's gradient canvas and nested outer panel are intentionally omitted to retain continuity with the established site. Card dimensions remain stable when switching languages, drawing, and flipping. Keyboard controls use native buttons, reduced-motion preferences disable rotation, and reverse-side descriptions are associated with the active card for assistive technology.
 
 Validated on 2026-12-01 using local Chrome through the bundled Playwright runtime (Browser plugin not available). Viewports: 1440 x 1000, 1280 x 800, 1121 x 800, 1024 x 768, 768 x 1024, 390 x 844, and 320 x 700. Both languages passed navigation, header overflow, every card's reverse-side content, previous/next wrapping, random drawing without repeats, keyboard flipping, language persistence, and mobile menu checks. The downloaded PDF's SHA-256 matches the supplied resume. All seven reading dialogs still open and close. No JavaScript or console errors were observed. The active navigation now recognizes the final section at the page bottom even when that section cannot reach the normal scroll boundary. Safari and Firefox were not tested.
+
+## Four internship screens and sharper artwork
+
+The user explicitly chose four consecutive screens within the existing scrolling homepage, rather than separate URLs. The employment navigation target contains all four screens and remains active throughout. Each screen shows exactly one internship, its employer's logo, team, role, dates, summary, two source-backed results, and its complete reading dialog. The two ByteDance roles have separate screens and retain their distinct teams and dates.
+
+The floral portrait and large black numbering come from the original experience reference. A portrait crop preserves the complete face on both desktop and mobile. Each desktop section occupies at least the available viewport below navigation; small screens allow content to grow naturally. Previous and next arrows connect the sequence to education and the portfolio.
+
+All six illustrations have 1600px and 3200px WebP versions produced locally with super-resolution. The original paper colors are preserved outside the artwork. Responsive image candidates and the introduction preload use matching size hints. Originals remain available as source assets; these enhanced derivatives are not claimed to be recovered original high-resolution artwork.
+
+The contact screen now has matching email, WeChat and Instagram rows. Email opens a mail composer, the phone number remains callable, the copy control copies the supplied WeChat/phone number, and Instagram opens the user-provided `liyanyi1123` profile in a new tab. Contact content and closing text have separate space on mobile.
+
+Validation covers 1440, 1280, 1024, 768, 390 and 320px widths in both languages, including 1x/2x/3x pixel densities. Checks cover four full-height sections, all logos, all internship dialogs, sequential navigation, section highlighting, responsive high-resolution selection, contact links/icons, and the copied clipboard value. No horizontal overflow, clipped text or JavaScript errors were found. Safari and Firefox remain untested.

@@ -3,8 +3,9 @@
 - 个人主页：https://liyanyi1123.github.io/
 
 GitHub Pages 从 main 分支根目录发布静态网站。主页支持完整中英文切换并记忆选择。
-整站按六张插画参考图排布：自我介绍、教育背景、实习经历、CultureWeave、
-高速公路检测和联系方式。完整简历、学术成果与视频在七个阅读层中展示。
+整站沿用六张插画参考图的风格，展示自我介绍、教育背景、实习经历、CultureWeave、
+高速公路检测和联系方式。四段实习分别占主页内一个整屏，附公司 logo 和前后导航。
+完整简历、学术成果与视频在七个阅读层中展示。
 顶部导航连接关于我、教育背景、工作经历、作品集、技能与爱好、联系我六个模块，
 并提供中文简历 PDF 下载；窄屏通过菜单展开导航。
 
@@ -14,7 +15,12 @@ Research 和 Career 不再作为独立分类；旧路径 `/research/` 和 `/care
 简历内容维护在 `content/profile.json`，中英文成对保存。
 页面模板位于 `scripts/build.mjs`，样式与交互位于 `assets/site.css` 和 `assets/site.js`。
 修改内容或模板后运行 `npm run build` 生成 `index.html`，无需安装依赖。
-六屏插画位于 `assets/art/`，由用户提供的参考图在本地去除旧文字后生成。
+插画位于 `assets/art/`，由用户提供的参考图在本地去除旧文字后生成。
+`*-hd-1600.webp` 和 `*-hd-3200.webp` 是本地超分辨率增强版本，浏览器通过
+`srcset` 选择合适尺寸。实习使用独立的人像裁切图，原始图片继续保留。
+实习布局与联系方式样式位于 `assets/experience.css`，公司 logo 位于 `assets/brands/`。
+Instagram 账号维护在 `content/profile.json` 的 `instagram` 字段。
+图片与图标来源及处理方式见 `docs/asset-sources.md`。
 技能与爱好卡片维护在 `content/cards.json`，包含六张技能卡和三张爱好卡。
 卡片支持随机抽取、前后翻页、点击或键盘翻面；每轮随机抽取不会重复。
 爱好图片暂用 `assets/cards/image-placeholder.svg`，替换 JSON 中的 `image`

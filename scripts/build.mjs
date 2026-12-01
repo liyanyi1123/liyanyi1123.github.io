@@ -9,9 +9,11 @@ const pair = (zh, en) => text({ zh, en });
 const icon = name => `<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#icon-${name}"></use></svg>`;
 const languageSwitch = () => `<div class="language-switch" role="group" aria-label="语言 / Language"><button type="button" data-language="zh" aria-pressed="true">中</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div>`;
 const openReading = (id, zh = '展开阅读', en = 'Read more', symbol = 'arrow-up-right') => `<button class="reading-link" type="button" data-dialog="${id}" aria-haspopup="dialog">${pair(zh, en)}${icon(symbol)}</button>`;
-const art = (name, alt, eager = false) => `<img class="spread-art" src="/assets/art/${name}.webp" width="1600" height="898" alt="${escape(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+const artSizes = '(max-width: 760px) 930px, (max-width: 1600px) 100vw, 1600px';
+const artSet = name => `/assets/art/${name}-hd-1600.webp 1600w, /assets/art/${name}-hd-3200.webp 3200w`;
+const art = (name, alt, eager = false) => `<img class="spread-art" src="/assets/art/${name}-hd-1600.webp" srcset="${artSet(name)}" sizes="${artSizes}" width="1600" height="898" alt="${escape(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const bullets = values => `<ul class="reading-bullets">${values.map(value => `<li>${text(value)}</li>`).join('')}</ul>`;
-const dialog = (id, title, artName, body) => `<dialog class="reading-dialog" id="${id}" aria-labelledby="${id}-title"><header class="reading-toolbar"><a href="#introduction" class="reading-brand" data-close>LI YANYI.</a><div class="reading-tools">${languageSwitch()}<button class="icon-button close-dialog" type="button" data-close aria-label="关闭 / Close" title="关闭 / Close">${icon('x')}</button></div></header><div class="reading-layout"><aside class="reading-aside"><h2 id="${id}-title">${text(title)}</h2><img src="/assets/art/${artName}.webp" alt="" width="730" height="410" loading="lazy"></aside><div class="reading-content">${body}</div></div></dialog>`;
+const dialog = (id, title, artName, body) => `<dialog class="reading-dialog" id="${id}" aria-labelledby="${id}-title"><header class="reading-toolbar"><a href="#introduction" class="reading-brand" data-close>LI YANYI.</a><div class="reading-tools">${languageSwitch()}<button class="icon-button close-dialog" type="button" data-close aria-label="关闭 / Close" title="关闭 / Close">${icon('x')}</button></div></header><div class="reading-layout"><aside class="reading-aside"><h2 id="${id}-title">${text(title)}</h2><img src="/assets/art/${artName}-hd-1600.webp" alt="" width="730" height="410" loading="lazy"></aside><div class="reading-content">${body}</div></div></dialog>`;
 
 const educationBody = profile.education.map(entry => `<article class="reading-entry"><p class="date">${entry.date}</p><h3>${text(entry.school)}</h3><p class="reading-role">${text(entry.degree)}</p><p>${text(entry.faculty)}</p>${entry.courses ? `<h4>${pair('主修课程','Coursework')}</h4><p>${text(entry.courses)}</p><h4>${pair('荣誉奖项','Awards')}</h4><p>${text(entry.awards)}</p>` : ''}</article>`).join('');
 const experienceDialogs = profile.experience.map((entry, index) => dialog(`experience-${index}`, entry.company, 'experience', `<p class="date">${entry.date}</p><h3>${text(entry.role)}</h3><p class="reading-role">${text(entry.team)}</p><p>${text(entry.summary)}</p><dl class="reading-metrics">${entry.highlights.map(item => `<div><dt>${text(item.label)}</dt><dd>${escape(item.value)}</dd></div>`).join('')}</dl>${bullets(entry.details)}`)).join('');
@@ -23,13 +25,23 @@ const demos = [
 const demoGallery = `<div class="demo-gallery"><video id="culture-video" controls playsinline preload="none" poster="/demos/culturalweaver/yi-inherit.jpg" width="1878" height="1080" aria-label="CultureWeave project demo"><source src="/demos/culturalweaver/yi-inherit.mp4" type="video/mp4"><a href="/demos/culturalweaver/yi-inherit.mp4">${pair('打开视频','Open video')}</a></video><div class="demo-options" role="group" aria-label="视频选择 / Video selection">${demos.map((demo,index) => `<button type="button" data-demo="${demo.id}" aria-pressed="${index === 0}" aria-controls="culture-video">${pair(demo.zh,demo.en)}</button>`).join('')}</div></div>`;
 const publications = `<section class="reading-publications"><h3>${pair('学术成果','Publications')}</h3>${profile.publications.map(entry => `<article><h4>${text(entry.title)}</h4><p>${text(entry.authorship)} / ${entry.venue} / ${text(entry.status)}</p></article>`).join('')}</section>`;
 const projectDialogs = profile.projects.map((entry,index) => dialog(`project-${index}`, entry.name, index === 0 ? 'cultureweave' : 'highway', `<p class="date">${entry.date}</p><h3>${text(entry.subtitle)}</h3><p class="reading-role">${text(entry.role)}</p><p>${text(entry.summary)}</p>${bullets(entry.details)}<p class="technology-list">${entry.stack.map(escape).join(' / ')}</p>${entry.url ? `<a class="reading-link" href="${entry.url}" target="_blank" rel="noopener noreferrer">${pair('查看 GitHub','View on GitHub')}${icon('arrow-up-right')}</a>${demoGallery}${publications}` : ''}`)).join('');
-const jobBriefs = [
-  { zh: 'LLM 与知识图谱结合，探索智能中医辅助辨证。沉淀 2,000+ 临床知识单元。', en: 'LLMs and knowledge graphs for diagnostic support. Built over 2,000 clinical knowledge units.' },
-  { zh: '将大模型用于客服质检与效率工具。质检成功率 98%，每月节省 16 人天。', en: 'LLM-powered quality assurance and efficiency tools. 98% QA success; 16 person-days saved per month.' },
-  { zh: '参与广告客服 Agent 与智能标注工具建设，减少人工操作步骤 60%。', en: 'Advertiser-support agents and intelligent annotation tools, with 60% fewer manual steps.' },
-  { zh: '用户行为分析、产品调研与增长。三个月内推动月活用户增长 100%。', en: 'Behavior analytics, product research and growth. Doubled monthly active users within three months.' }
-];
-const jobTiles = profile.experience.map((entry,index) => `<article class="mini-job job-${index}"><h3>${text(entry.company)}</h3><p class="date">${entry.date}</p><p>${text(jobBriefs[index])}</p>${openReading(`experience-${index}`)}</article>`).join('');
+const experiencePages = profile.experience.map((entry, index) => {
+  const previous = index ? `experience-${profile.experience[index - 1].id}` : 'education';
+  const next = index < profile.experience.length - 1 ? `experience-${profile.experience[index + 1].id}` : 'portfolio';
+  return `<section class="experience-page" id="experience-${entry.id}" aria-labelledby="experience-${entry.id}-title">
+    <div class="experience-visual" aria-hidden="true"><img class="spread-art" src="/assets/art/experience-portrait-hd-1600.webp" width="1600" height="1581" alt="" loading="lazy" decoding="async"><span class="experience-page-number">${String(index + 1).padStart(2, '0')}</span><p class="experience-page-label">${pair('工作经历','EXPERIENCE')}</p></div>
+    <article class="experience-copy">
+      <p class="experience-kicker">${pair('实习经历','INTERNSHIP')} <span>${String(index + 1).padStart(2, '0')} / 04</span></p>
+      <div class="company-heading"><img class="company-logo" src="${escape(entry.logo)}" width="52" height="52" alt="" loading="lazy"><h2 id="experience-${entry.id}-title">${text(entry.company)}</h2></div>
+      <p class="experience-team">${text(entry.team)}</p>
+      <div class="experience-meta"><span>${text(entry.role)}</span><span class="date">${entry.date}</span></div>
+      <p class="experience-summary">${text(entry.summary)}</p>
+      <dl class="experience-metrics">${entry.highlights.map(item => `<div><dt>${text(item.label)}</dt><dd>${escape(item.value)}</dd></div>`).join('')}</dl>
+      ${openReading(`experience-${index}`, '完整经历', 'Full experience')}
+      <nav class="experience-pagination" aria-label="实习经历翻页 / Internship pages"><a class="icon-button previous-experience" href="#${previous}" aria-label="上一页 / Previous page" title="上一页 / Previous page">${icon('arrow-down')}</a><span>${String(index + 1).padStart(2, '0')} <span aria-hidden="true">/</span> 04</span><a class="icon-button next-experience" href="#${next}" aria-label="下一页 / Next page" title="下一页 / Next page">${icon('arrow-down')}</a></nav>
+    </article>
+  </section>`;
+}).join('');
 const educationTiles = profile.education.map((entry,index) => `<article class="school school-${index}"><h3>${text(entry.school)}</h3><p class="date">${entry.date}</p><p>${text(entry.degree)}</p>${index === 1 ? openReading('education-reading', '课程与荣誉', 'Coursework & awards') : ''}</article>`).join('');
 const navItems = [
   ['introduction','关于我','About'],['education','教育背景','Education'],['experience','工作经历','Experience'],
@@ -75,9 +87,10 @@ const html = `<!doctype html>
   <meta property="og:url" content="https://liyanyi1123.github.io/">
   <meta property="og:image" content="https://liyanyi1123.github.io/assets/art/introduction.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="/assets/art/introduction.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="/assets/art/introduction-hd-1600.webp" imagesrcset="${artSet('introduction')}" imagesizes="${artSizes}" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/cards.css">
+  <link rel="stylesheet" href="/assets/experience.css">
   <script>try{const language=localStorage.getItem('language')==='en'?'en':'zh';document.documentElement.dataset.language=language;document.documentElement.lang=language==='en'?'en':'zh-CN';}catch{}</script>
   <script src="/assets/site.js" defer></script>
 </head>
@@ -108,12 +121,7 @@ const html = `<!doctype html>
       ${educationTiles}
       <div class="education-note"><h3>${pair('学无止境','LEARN')}</h3><p>${pair('从信息工程到人工智能，关注技术如何走进真实场景。让每一次学习，成为下一次创造的起点。','From information engineering to artificial intelligence. Exploring how technology works in the real world, and turning each new lesson into something to build.')}</p></div>
     </section>
-    <section class="spread experience" id="experience" data-nav-section aria-labelledby="experience-title">
-      ${art('experience','戴花朵帽子的手绘女孩 / A hand-drawn girl with a hat of flowers')}
-      <span class="experience-count" aria-hidden="true">04</span>
-      <h2 class="experience-title" id="experience-title">${pair('工作经历','EXPERIENCE')}</h2>
-      <div class="experience-items">${jobTiles}</div>
-    </section>
+    <div id="experience" data-nav-section>${experiencePages}</div>
     <div id="portfolio" data-nav-section>
     <section class="spread cultureweave" id="cultureweave" aria-labelledby="cultureweave-title">
       ${art('cultureweave','蓝黄雨伞下的手绘女孩 / A hand-drawn girl beneath a blue and yellow umbrella')}
@@ -132,7 +140,13 @@ const html = `<!doctype html>
     <section class="spread contact" id="contact" data-nav-section aria-labelledby="contact-title">
       ${art('contact','抱着猫的短发女孩 / A short-haired girl holding a cat')}
       <h2 class="contact-title" id="contact-title">${pair('保持','LET’S')}<br>${pair('联系','TALK')}</h2>
-      <div class="contact-info"><p>${pair('关于产品、技术，','About products, technology,')}<br>${pair('或一个新的想法。','or a new idea.')}</p><a class="contact-email" href="mailto:${profile.email}">${profile.email}</a><div class="phone-row"><span>${pair('手机号 / 微信','Phone / WeChat')}</span><div><a href="tel:+86${profile.phone}">${profile.phone}</a><button class="icon-button copy-phone" type="button" data-copy="${profile.phone}" aria-label="复制手机号和微信号 / Copy phone and WeChat number" title="复制 / Copy">${icon('copy')}</button></div></div><p class="copy-status" role="status" aria-live="polite"></p></div>
+      <div class="contact-info"><p>${pair('关于产品、技术，','About products, technology,')}<br>${pair('或一个新的想法。','or a new idea.')}</p>
+        <div class="contact-channels">
+          <a class="contact-channel" href="mailto:${profile.email}"><img src="/assets/icons/mail.svg" width="22" height="22" alt=""><span><span class="contact-label">Email</span><span class="contact-value">${profile.email}</span></span></a>
+          <div class="contact-channel"><img src="/assets/icons/wechat.svg" width="22" height="22" alt=""><span><span class="contact-label">${pair('微信 / 手机','WeChat / Phone')}</span><span class="contact-phone-value"><a class="contact-value" href="tel:+86${profile.phone}">${profile.phone}</a><button class="icon-button copy-phone" type="button" data-copy="${profile.phone}" aria-label="复制手机号和微信号 / Copy phone and WeChat number" title="复制 / Copy">${icon('copy')}</button></span></span></div>
+          <a class="contact-channel" href="https://www.instagram.com/${escape(profile.instagram)}/" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/instagram.svg" width="22" height="22" alt=""><span><span class="contact-label">Instagram</span><span class="contact-value">@${escape(profile.instagram)}</span></span></a>
+        </div><p class="copy-status" role="status" aria-live="polite"></p>
+      </div>
       <p class="contact-rail" lang="en">LET’S<br>KEEP IN<br>TOUCH</p>
       <p class="contact-wordmark">LI<br>YANYI</p>
       <a class="contact-mark monogram" href="#introduction" aria-label="返回首页 / Back to introduction" title="返回首页 / Back to introduction">Y</a>
@@ -145,4 +159,4 @@ const html = `<!doctype html>
 </body>
 </html>`;
 await writeFile(new URL('index.html', root), html);
-console.log(`Built six illustrated spreads, ${cards.length} profile cards and seven bilingual reading dialogs.`);
+console.log(`Built five illustrated spreads, four internship pages, ${cards.length} profile cards and seven bilingual reading dialogs.`);

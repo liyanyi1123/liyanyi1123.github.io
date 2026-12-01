@@ -4,6 +4,7 @@
   "intro": {"zh": "关注大模型、知识图谱与文化生成。把想法做成产品，也把好奇留给世界。", "en": "Exploring language models, knowledge graphs and cultural creation. Turning ideas into products, and staying curious."},
   "email": "liyanyi1123@163.com",
   "phone": "19800332065",
+  "instagram": "liyanyi1123",
   "education": [
     {
       "school": {"zh": "香港科技大学", "en": "The Hong Kong University of Science and Technology"},
@@ -23,6 +24,8 @@
   "experience": [
     {
       "company": {"zh": "招联金融", "en": "Zhaolian Finance"},
+      "id": "zhaolian",
+      "logo": "/assets/brands/zhaolian.png",
       "team": {"zh": "人工智能研发中心", "en": "AI R&D Center"},
       "role": {"zh": "AI 产品", "en": "AI Product"},
       "date": "2026.03 - 2026.06",
@@ -40,6 +43,8 @@
     {
       "company": {"zh": "快手", "en": "Kuaishou"},
       "team": {"zh": "综合支持与效率", "en": "Integrated Support & Efficiency"},
+      "id": "kuaishou",
+      "logo": "/assets/brands/kuaishou.svg",
       "role": {"zh": "AI 产品", "en": "AI Product"},
       "date": "2025.04 - 2025.10",
       "summary": {"zh": "参与 ITSM 与 Kit 产品方案设计，将大模型用于客服质检、培训、自动化报表与运维数据分析。", "en": "Worked on ITSM and Kit product design, applying LLMs to customer-service quality assurance, training, automated reporting and operations analytics."},
@@ -56,6 +61,8 @@
     {
       "company": {"zh": "字节跳动", "en": "ByteDance"},
       "team": {"zh": "AML 机器学习平台", "en": "AML Machine Learning Platform"},
+      "id": "bytedance-aml",
+      "logo": "/assets/brands/bytedance.png",
       "role": {"zh": "AI 产品", "en": "AI Product"},
       "date": "2024.12 - 2025.03",
       "summary": {"zh": "参与广告商家客服 Agent 建设，围绕模型训练、评测与标注工具，推动大模型在广告服务场景落地。", "en": "Contributed to an advertiser-support agent, covering model training, evaluation and annotation tools to bring LLMs into advertising-service workflows."},
@@ -72,6 +79,8 @@
     {
       "company": {"zh": "字节跳动", "en": "ByteDance"},
       "team": {"zh": "Data 数据平台", "en": "Data Platform"},
+      "id": "bytedance-data",
+      "logo": "/assets/brands/bytedance.png",
       "role": {"zh": "数据产品", "en": "Data Product"},
       "date": "2024.09 - 2024.12",
       "summary": {"zh": "参与 DataFinder 用户行为分析平台建设，通过竞品分析、用户调研和产品推广，支持业务决策及产品增长。", "en": "Worked on DataFinder, a user-behavior analytics platform, using competitive research, user interviews and product adoption initiatives to support decisions and growth."},
