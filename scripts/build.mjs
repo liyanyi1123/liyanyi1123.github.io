@@ -4,21 +4,36 @@ const root = new URL('../', import.meta.url);
 const profile = JSON.parse(await readFile(new URL('content/profile.json', root), 'utf8'));
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const text = value => `<span class="lang-zh" lang="zh-CN">${escape(value.zh)}</span><span class="lang-en" lang="en">${escape(value.en)}</span>`;
-const pair = (zh, en) => text({zh,en});
+const pair = (zh, en) => text({ zh, en });
 const icon = name => `<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#icon-${name}"></use></svg>`;
-const heading = (number, zh, en, id) => `<div class="section-heading"><span class="section-number">${number}</span><h2 id="${id}-title">${pair(zh,en)}</h2></div>`;
-const details = (items, label = {zh:'工作细节',en:'More about the work'}) => `<details class="entry-details"><summary>${text(label)}<span class="detail-icon">${icon('plus')}</span></summary><ul>${items.map(item=>`<li>${text(item)}</li>`).join('')}</ul></details>`;
+const languageSwitch = () => `<div class="language-switch" role="group" aria-label="语言 / Language"><button type="button" data-language="zh" aria-pressed="true">中</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false">EN</button></div>`;
+const openReading = (id, zh = '展开阅读', en = 'Read more', symbol = 'arrow-up-right') => `<button class="reading-link" type="button" data-dialog="${id}" aria-haspopup="dialog">${pair(zh, en)}${icon(symbol)}</button>`;
+const art = (name, alt, eager = false) => `<img class="spread-art" src="/assets/art/${name}.webp" width="1600" height="898" alt="${escape(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+const bullets = values => `<ul class="reading-bullets">${values.map(value => `<li>${text(value)}</li>`).join('')}</ul>`;
+const dialog = (id, title, artName, body) => `<dialog class="reading-dialog" id="${id}" aria-labelledby="${id}-title"><header class="reading-toolbar"><a href="#introduction" class="reading-brand" data-close>LI YANYI.</a><div class="reading-tools">${languageSwitch()}<button class="icon-button close-dialog" type="button" data-close aria-label="关闭 / Close" title="关闭 / Close">${icon('x')}</button></div></header><div class="reading-layout"><aside class="reading-aside"><h2 id="${id}-title">${text(title)}</h2><img src="/assets/art/${artName}.webp" alt="" width="730" height="410" loading="lazy"></aside><div class="reading-content">${body}</div></div></dialog>`;
 
-const education = profile.education.map(entry => `<article class="education-entry"><p class="entry-date">${escape(entry.date)}</p><h3>${text(entry.school)}</h3><p class="degree">${text(entry.degree)}</p><p class="muted">${text(entry.faculty)}</p>${entry.courses ? details([{zh:`主修课程：${entry.courses.zh}`,en:`Coursework: ${entry.courses.en}`},{zh:`荣誉奖项：${entry.awards.zh}`,en:`Awards: ${entry.awards.en}`}],{zh:'课程与荣誉',en:'Coursework & awards'}) : ''}</article>`).join('');
-const experience = profile.experience.map((entry,index) => `<article class="experience-entry"><div class="entry-identity"><p class="entry-date">${escape(entry.date)}</p><h3>${text(entry.company)}</h3><p class="entry-role">${text(entry.role)}</p><p class="entry-team">${text(entry.team)}</p></div><div class="entry-body"><p class="entry-summary">${text(entry.summary)}</p><dl class="highlights">${entry.highlights.map(item=>`<div><dt>${text(item.label)}</dt><dd>${escape(item.value)}</dd></div>`).join('')}</dl>${details(entry.details)}</div></article>`).join('');
+const educationBody = profile.education.map(entry => `<article class="reading-entry"><p class="date">${entry.date}</p><h3>${text(entry.school)}</h3><p class="reading-role">${text(entry.degree)}</p><p>${text(entry.faculty)}</p>${entry.courses ? `<h4>${pair('主修课程','Coursework')}</h4><p>${text(entry.courses)}</p><h4>${pair('荣誉奖项','Awards')}</h4><p>${text(entry.awards)}</p>` : ''}</article>`).join('');
+const experienceDialogs = profile.experience.map((entry, index) => dialog(`experience-${index}`, entry.company, 'experience', `<p class="date">${entry.date}</p><h3>${text(entry.role)}</h3><p class="reading-role">${text(entry.team)}</p><p>${text(entry.summary)}</p><dl class="reading-metrics">${entry.highlights.map(item => `<div><dt>${text(item.label)}</dt><dd>${escape(item.value)}</dd></div>`).join('')}</dl>${bullets(entry.details)}`)).join('');
 const demos = [
-  {id:'yi-inherit',zh:'彝族',en:'Yi',title:'Inherit'},
-  {id:'dai-blessings-in-clear-water',zh:'傣族',en:'Dai',title:'Blessings in Clear Water'},
-  {id:'zang-snowland-tibetan-elegance',zh:'藏族',en:'Zang',title:'Snowland Tibetan Elegance'}
+  { id: 'yi-inherit', zh: '彝族', en: 'Yi' },
+  { id: 'dai-blessings-in-clear-water', zh: '傣族', en: 'Dai' },
+  { id: 'zang-snowland-tibetan-elegance', zh: '藏族', en: 'Zang' }
 ];
-const demoGallery = `<div class="project-media"><video id="culture-video" controls playsinline preload="none" width="1878" height="1080" poster="/demos/culturalweaver/yi-inherit.jpg" aria-label="CultureWeave project demo"><source src="/demos/culturalweaver/yi-inherit.mp4" type="video/mp4"><a href="/demos/culturalweaver/yi-inherit.mp4">${pair('打开视频','Open video')}</a></video><div class="demo-options" role="group" aria-label="视频选择 / Video selection">${demos.map((demo,index)=>`<button type="button" data-demo="${demo.id}" aria-pressed="${index===0}" aria-controls="culture-video">${pair(demo.zh,demo.en)}<span class="demo-name">${demo.title}</span></button>`).join('')}</div></div>`;
-const projects = profile.projects.map((entry,index) => `<article class="project-entry"><div class="project-topline"><span class="project-number">0${index+1}</span><p class="entry-date">${escape(entry.date)}</p></div><div class="project-layout"><div class="project-copy"><p class="entry-team">${text(entry.role)}</p><h3>${text(entry.name)}</h3><p class="project-subtitle">${text(entry.subtitle)}</p><p class="entry-summary">${text(entry.summary)}</p>${details(entry.details,{zh:'项目细节',en:'Project details'})}<ul class="tech-list" aria-label="技术 / Technologies">${entry.stack.map(item=>`<li>${escape(item)}</li>`).join('')}</ul>${entry.url?`<a class="text-link" href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer">${pair('查看 GitHub','View on GitHub')}${icon('arrow-up-right')}</a>`:''}</div>${index===0?demoGallery:`<div class="project-results"><p class="results-title">${pair('从识别，到实时响应。','From detection to real-time response.')}</p><dl><div><dt>${pair('推理延迟','Inference latency')}</dt><dd>18 <span>ms</span></dd></div><div><dt>${pair('极端场景召回率','Recall in extreme scenarios')}</dt><dd>&gt;93.8<span>%</span></dd></div><div><dt>${pair('模型体积减少','Reduction in model size')}</dt><dd>37<span>%</span></dd></div></dl></div>`}</div></article>`).join('');
-const publications = profile.publications.map(entry=>`<li><div><h4>${text(entry.title)}</h4><p>${text(entry.authorship)}<span class="separator" aria-hidden="true">/</span>${escape(entry.venue)}</p></div><span class="publication-status">${text(entry.status)}</span></li>`).join('');
+const demoGallery = `<div class="demo-gallery"><video id="culture-video" controls playsinline preload="none" poster="/demos/culturalweaver/yi-inherit.jpg" width="1878" height="1080" aria-label="CultureWeave project demo"><source src="/demos/culturalweaver/yi-inherit.mp4" type="video/mp4"><a href="/demos/culturalweaver/yi-inherit.mp4">${pair('打开视频','Open video')}</a></video><div class="demo-options" role="group" aria-label="视频选择 / Video selection">${demos.map((demo,index) => `<button type="button" data-demo="${demo.id}" aria-pressed="${index === 0}" aria-controls="culture-video">${pair(demo.zh,demo.en)}</button>`).join('')}</div></div>`;
+const publications = `<section class="reading-publications"><h3>${pair('学术成果','Publications')}</h3>${profile.publications.map(entry => `<article><h4>${text(entry.title)}</h4><p>${text(entry.authorship)} / ${entry.venue} / ${text(entry.status)}</p></article>`).join('')}</section>`;
+const projectDialogs = profile.projects.map((entry,index) => dialog(`project-${index}`, entry.name, index === 0 ? 'cultureweave' : 'highway', `<p class="date">${entry.date}</p><h3>${text(entry.subtitle)}</h3><p class="reading-role">${text(entry.role)}</p><p>${text(entry.summary)}</p>${bullets(entry.details)}<p class="technology-list">${entry.stack.map(escape).join(' / ')}</p>${entry.url ? `<a class="reading-link" href="${entry.url}" target="_blank" rel="noopener noreferrer">${pair('查看 GitHub','View on GitHub')}${icon('arrow-up-right')}</a>${demoGallery}${publications}` : ''}`)).join('');
+const jobBriefs = [
+  { zh: 'LLM 与知识图谱结合，探索智能中医辅助辨证。沉淀 2,000+ 临床知识单元。', en: 'LLMs and knowledge graphs for diagnostic support. Built over 2,000 clinical knowledge units.' },
+  { zh: '将大模型用于客服质检与效率工具。质检成功率 98%，每月节省 16 人天。', en: 'LLM-powered quality assurance and efficiency tools. 98% QA success; 16 person-days saved per month.' },
+  { zh: '参与广告客服 Agent 与智能标注工具建设，减少人工操作步骤 60%。', en: 'Advertiser-support agents and intelligent annotation tools, with 60% fewer manual steps.' },
+  { zh: '用户行为分析、产品调研与增长。三个月内推动月活用户增长 100%。', en: 'Behavior analytics, product research and growth. Doubled monthly active users within three months.' }
+];
+const jobTiles = profile.experience.map((entry,index) => `<article class="mini-job job-${index}"><h3>${text(entry.company)}</h3><p class="date">${entry.date}</p><p>${text(jobBriefs[index])}</p>${openReading(`experience-${index}`)}</article>`).join('');
+const educationTiles = profile.education.map((entry,index) => `<article class="school school-${index}"><h3>${text(entry.school)}</h3><p class="date">${entry.date}</p><p>${text(entry.degree)}</p>${index === 1 ? openReading('education-reading', '课程与荣誉', 'Coursework & awards') : ''}</article>`).join('');
+const navItems = [
+  ['introduction','自我介绍','Introduction'],['education','教育背景','Education'],['experience','实习经历','Experience'],
+  ['cultureweave','CultureWeave','CultureWeave'],['highway','高速公路检测','Highway Detection'],['contact','联系方式','Contact']
+];
 
 const html = `<!doctype html>
 <html lang="zh-CN" data-language="zh">
@@ -27,17 +42,16 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>李彦毅 · Li Yanyi</title>
-  <meta name="description" content="李彦毅的个人网站：教育背景、AI 产品与数据产品实习、项目和联系方式。Li Yanyi's education, experience and projects.">
+  <meta name="description" content="李彦毅的个人网站：教育背景、AI 与数据产品经历、CultureWeave 和项目作品。Li Yanyi's illustrated portfolio and bilingual resume.">
   <link rel="canonical" href="https://liyanyi1123.github.io/">
   <link rel="icon" type="image/svg+xml" href="/liyanyi-mark.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="李彦毅 · Li Yanyi">
-  <meta property="og:description" content="AI 产品 · 数据产品 · 生成式 AI / AI products, data products and generative AI.">
+  <meta property="og:description" content="保持好奇，把想法变成产品。Stay curious. Turn ideas into products.">
   <meta property="og:url" content="https://liyanyi1123.github.io/">
-  <meta property="og:image" content="https://liyanyi1123.github.io/assets/hero-girl.webp">
+  <meta property="og:image" content="https://liyanyi1123.github.io/assets/art/introduction.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="/assets/hero-girl.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="/_astro/inter-latin-400-normal.C38fXH4l.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/art/introduction.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="/assets/site.css">
   <script>try{const language=localStorage.getItem('language')==='en'?'en':'zh';document.documentElement.dataset.language=language;document.documentElement.lang=language==='en'?'en':'zh-CN';}catch{}</script>
   <script src="/assets/site.js" defer></script>
@@ -47,30 +61,60 @@ const html = `<!doctype html>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
     <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></symbol>
-    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
-    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
     <symbol id="icon-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
     <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 12 7-12 7V5Z"/></symbol>
   </defs></svg>
-  <header class="site-header shell" id="top">
-    <a class="wordmark" href="#top" aria-label="李彦毅 · Li Yanyi">LI<br>YANYI<span class="wordmark-dot" aria-hidden="true">.</span></a>
-    <div class="header-controls"><nav id="site-nav" aria-label="主导航 / Main navigation">
-      <a href="#education">${pair('教育','Education')}</a><a href="#experience">${pair('实习','Experience')}</a><a href="#projects">${pair('项目','Projects')}</a><a href="#contact">${pair('联系','Contact')}</a>
-    </nav><div class="language-switch" role="group" aria-label="语言 / Language"><button type="button" data-language="zh" aria-pressed="true" lang="zh-CN">中</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button></div><button class="icon-button menu-toggle" type="button" aria-label="菜单 / Menu" aria-controls="site-nav" aria-expanded="false" title="菜单 / Menu">${icon('menu')}</button></div>
-  </header>
+  <header class="site-tools">${languageSwitch()}<button class="icon-button menu-toggle" type="button" aria-label="目录 / Menu" aria-controls="site-nav" aria-expanded="false" title="目录 / Menu">${icon('menu')}</button><nav id="site-nav" aria-label="主导航 / Main navigation">${navItems.map(([id,zh,en],index) => `<a href="#${id}"><span class="nav-number">0${index+1}</span>${pair(zh,en)}</a>`).join('')}<p class="nav-signature">LI YANYI. &copy; 2026</p></nav></header>
   <main id="main">
-    <section class="hero shell" aria-labelledby="page-title">
-      <img class="hero-art" src="/assets/hero-girl.webp" width="1090" height="1096" alt="闭眼托腮的手绘女孩 / A hand-drawn girl resting her face in her hands" fetchpriority="high">
-      <p class="hero-rail" lang="en">YOU SHOULD ALWAYS<br>BE BRAVE.</p>
-      <div class="hero-copy"><h1 id="page-title">${text(profile.name)}</h1><p class="hero-signature lang-zh" lang="en">Li Yanyi</p><p class="hero-signature lang-en" lang="zh-CN">李彦毅</p><p class="hero-role">${text(profile.role)}</p><p class="hero-intro">${text(profile.intro)}</p><a class="hero-link" href="#education">${pair('认识一下','A little about me')}${icon('arrow-down')}</a></div>
-      <a class="hero-scroll" href="#education" aria-label="浏览简历 / Explore the resume" title="浏览简历 / Explore the resume">${icon('arrow-down')}</a>
+    <section class="spread introduction" id="introduction" aria-labelledby="introduction-title">
+      ${art('introduction','闭眼托腮的手绘女孩 / A hand-drawn girl resting her face in her hands',true)}
+      <a class="cover-wordmark" href="#introduction" aria-label="李彦毅 · Li Yanyi">LI<br>YANYI</a>
+      <span class="cover-monogram monogram" aria-hidden="true">Y</span>
+      <p class="cover-rail" lang="en">ALWAYS STAY CURIOUS<br>KEEP CREATING</p>
+      <div class="cover-title"><h1 id="introduction-title">${pair('李彦毅','YANYI')}</h1><p>${pair('保持好奇 · 创造价值','STAY CURIOUS')}</p></div>
+      <p class="cover-role">${pair('AI 产品','AI & Data')}<br>${pair('数据产品','Products')}</p>
+      <div class="cover-note"><p>${text(profile.intro)}</p><a class="reading-link" href="#education">${pair('认识一下','Meet Li Yanyi')}${icon('arrow-down')}</a></div>
     </section>
-    <section id="education" class="resume-section shell" aria-labelledby="education-title">${heading('01','教育背景','Education','education')}<div class="education-grid">${education}</div></section>
-    <section id="experience" class="experience-section" aria-labelledby="experience-title"><div class="shell resume-section">${heading('02','实习经历','Experience','experience')}<div class="experience-list">${experience}</div></div></section>
-    <section id="projects" class="resume-section shell" aria-labelledby="projects-title">${heading('03','项目经历','Projects','projects')}<div class="project-list">${projects}</div><div class="publications"><h3>${pair('学术成果','Publications')}</h3><ul>${publications}</ul></div></section>
-    <section id="contact" class="contact-section" aria-labelledby="contact-title"><div class="shell"><div class="contact-heading"><span class="section-number">04</span><h2 id="contact-title">${pair('保持联系。','Let’s talk.')}</h2></div><div class="contact-layout"><p class="contact-note">${pair('关于产品、技术，或一个新的想法。','About products, technology, or a new idea.')}<br>${pair('欢迎联系我。','I’d love to hear from you.')}</p><div class="contact-links"><a class="contact-email" href="mailto:${profile.email}">${profile.email}${icon('arrow-up-right')}</a><div class="phone-row"><span>${pair('手机号 / 微信','Phone / WeChat')}</span><a href="tel:+86${profile.phone}">${profile.phone}</a><button class="icon-button copy-phone" type="button" data-copy="${profile.phone}" aria-label="复制手机号和微信号 / Copy phone and WeChat number" title="复制 / Copy">${icon('copy')}</button></div><p class="copy-status" role="status" aria-live="polite"></p></div></div><footer class="footer"><p>&copy; 2026 李彦毅 · Li Yanyi</p><a class="back-to-top" href="#top">${pair('回到顶部','Back to top')}${icon('arrow-up')}</a></footer></div></section>
+    <section class="spread education" id="education" aria-labelledby="education-title">
+      ${art('education','红发女孩与两个人物小插画 / A red-haired girl and two small illustrated figures')}
+      <h2 class="education-title vertical-title" id="education-title">${pair('教育背景','EDUCATION')}</h2>
+      ${educationTiles}
+      <div class="education-note"><h3>${pair('学无止境','LEARN')}</h3><p>${pair('从信息工程到人工智能，关注技术如何走进真实场景。让每一次学习，成为下一次创造的起点。','From information engineering to artificial intelligence. Exploring how technology works in the real world, and turning each new lesson into something to build.')}</p></div>
+    </section>
+    <section class="spread experience" id="experience" aria-labelledby="experience-title">
+      ${art('experience','戴花朵帽子的手绘女孩 / A hand-drawn girl with a hat of flowers')}
+      <span class="experience-count" aria-hidden="true">04</span>
+      <h2 class="experience-title" id="experience-title">${pair('实习经历','EXPERIENCE')}</h2>
+      <div class="experience-items">${jobTiles}</div>
+    </section>
+    <section class="spread cultureweave" id="cultureweave" aria-labelledby="cultureweave-title">
+      ${art('cultureweave','蓝黄雨伞下的手绘女孩 / A hand-drawn girl beneath a blue and yellow umbrella')}
+      <span class="project-monogram monogram" aria-hidden="true">Y</span>
+      <h2 class="culture-title" id="cultureweave-title"><span>CULTURE</span><strong>WEAVE</strong></h2>
+      <div class="culture-note"><h3>${pair('文化叙事','Cultural stories')}<br>${pair('可控生成','Guided creation')}</h3><p>${pair('用知识图谱连接文化与生成式 AI。独立构建从脚本、图像到视频的创作流程，让文化表达有迹可循。','Connecting cultural knowledge with generative AI. An independently built workflow from scripts to images and video, with traceable cultural sources.')}</p>${openReading('project-0','项目与视频','Project & films','play')}</div>
+    </section>
+    <section class="spread highway" id="highway" aria-labelledby="highway-title">
+      ${art('highway','手捧花束的手绘女孩 / A hand-drawn girl holding a bouquet')}
+      <div class="highway-note"><h2 id="highway-title">${pair('高速公路','Highway event')}<br>${pair('事件检测','detection')}</h2><p>${pair('从无人机视角出发，识别逆行、违停等五类异常事件。结合 YOLOv8 与 DeepSORT，将实时检测变成交管中心的及时预警。','Detecting five traffic-event types from a drone perspective. Combining YOLOv8 and DeepSORT to turn real-time detection into timely alerts.')}</p>${openReading('project-1','项目详情','Project details')}</div>
+      <span class="project-part" aria-hidden="true">Part.</span><span class="project-number" aria-hidden="true">02</span>
+      <p class="highway-caption">${pair('18 ms 推理延迟','18 ms inference latency')}<br>${pair('极端场景召回率 >93.8%','>93.8% recall in extreme scenarios')}</p>
+    </section>
+    <section class="spread contact" id="contact" aria-labelledby="contact-title">
+      ${art('contact','抱着猫的短发女孩 / A short-haired girl holding a cat')}
+      <h2 class="contact-title" id="contact-title">${pair('保持','LET’S')}<br>${pair('联系','TALK')}</h2>
+      <div class="contact-info"><p>${pair('关于产品、技术，','About products, technology,')}<br>${pair('或一个新的想法。','or a new idea.')}</p><a class="contact-email" href="mailto:${profile.email}">${profile.email}</a><div class="phone-row"><span>${pair('手机号 / 微信','Phone / WeChat')}</span><div><a href="tel:+86${profile.phone}">${profile.phone}</a><button class="icon-button copy-phone" type="button" data-copy="${profile.phone}" aria-label="复制手机号和微信号 / Copy phone and WeChat number" title="复制 / Copy">${icon('copy')}</button></div></div><p class="copy-status" role="status" aria-live="polite"></p></div>
+      <p class="contact-rail" lang="en">LET’S<br>KEEP IN<br>TOUCH</p>
+      <p class="contact-wordmark">LI<br>YANYI</p>
+      <a class="contact-mark monogram" href="#introduction" aria-label="返回首页 / Back to introduction" title="返回首页 / Back to introduction">Y</a>
+      <div class="closing"><p>${pair('期待与你相识','GO STRAIGHT')}</p><strong>${pair('谢谢','THANKS')}</strong></div>
+    </section>
   </main>
+  ${dialog('education-reading', {zh:'教育背景',en:'Education'}, 'education', educationBody)}
+  ${experienceDialogs}
+  ${projectDialogs}
 </body>
 </html>`;
 await writeFile(new URL('index.html', root), html);
-console.log('Built index.html from content/profile.json.');
+console.log('Built six illustrated spreads and seven bilingual reading dialogs.');

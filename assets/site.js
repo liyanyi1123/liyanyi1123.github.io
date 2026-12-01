@@ -1,9 +1,10 @@
 (() => {
   const root = document.documentElement;
-  const languageButtons = [...document.querySelectorAll('.language-switch button')];
+  const languageButtons = [...document.querySelectorAll('button[data-language]')];
   const menu = document.querySelector('#site-nav');
   const menuButton = document.querySelector('.menu-toggle');
   const copyStatus = document.querySelector('.copy-status');
+  const dialogs = [...document.querySelectorAll('.reading-dialog')];
 
   function setLanguage(language) {
     const value = language === 'en' ? 'en' : 'zh';
@@ -35,13 +36,35 @@
     if (!menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
   });
 
+  document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', () => {
+    closeMenu();
+    const dialog = document.getElementById(button.dataset.dialog);
+    document.body.classList.add('dialog-open');
+    dialog.showModal();
+  }));
+  dialogs.forEach(dialog => {
+    dialog.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', event => {
+      event.preventDefault();
+      dialog.close();
+    }));
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('dialog-open');
+      dialog.querySelectorAll('video').forEach(video => video.pause());
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+  });
+
   document.querySelector('.copy-phone').addEventListener('click', async event => {
     const value = event.currentTarget.dataset.copy;
     try {
       await navigator.clipboard.writeText(value);
       copyStatus.textContent = root.dataset.language === 'en' ? 'Phone / WeChat number copied.' : '手机号 / 微信号已复制。';
     } catch {
-      copyStatus.textContent = root.dataset.language === 'en' ? `Please copy this number: ${value}` : `请复制此号码：${value}`;
+      copyStatus.textContent = root.dataset.language === 'en' ? `Please copy: ${value}` : `请复制：${value}`;
     }
   });
 
