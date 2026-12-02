@@ -33,9 +33,9 @@
 }
 .profile-cards::before { transform: translate(7px, -3px) rotate(4deg); }
 .profile-cards::after { transform: translate(-5px, 0) rotate(-3deg); }
-.profile-card { display: block; width: 100%; height: 100%; padding: 0; perspective: 1200px; text-align: left; border-radius: 2px; }
+.profile-card { display: block; width: 100%; height: 100%; padding: 0; perspective: 1200px; text-align: left; border-radius: 2px; cursor: pointer; }
 .card-inner { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.profile-card[aria-pressed=true] .card-inner { transform: rotateY(180deg); }
+.profile-card[data-flipped=true] .card-inner { transform: rotateY(180deg); }
 .card-face {
   position: absolute;
   inset: 0;
@@ -59,15 +59,31 @@
 .card-name { display: block; font: 800 30px/1.25 var(--display); text-wrap: balance; overflow-wrap: break-word; }
 .card-subtitle { display: block; font-size: 14px; line-height: 1.6; margin-top: 15px; color: #64615d; }
 .card-bottomline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 17px; border-top: 1px solid #d8d4ce; font-size: 13px; color: var(--muted); }
-.card-bottomline > span:last-child { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+.card-flip { display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; min-height: 36px; padding: 0; color: var(--ink); }
 .card-bottomline .icon { width: 15px; height: 15px; }
 .card-back-content { display: block; flex: 1; padding-top: 30px; }
 .card-back .card-name { font-size: 27px; }
 .card-description { display: block; margin-top: 23px; font-size: 16px; line-height: 1.8; }
 .card-evidence { display: block; margin-top: 24px; padding-top: 19px; border-top: 1px solid #d8d4ce; font-size: 14px; line-height: 1.8; color: #64615d; }
-.card-media { position: relative; margin: 24px 0; min-height: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.card-media img { width: 100%; height: auto; aspect-ratio: 800 / 520; object-fit: cover; }
-.card-media > span { font-size: 12px; color: var(--muted); margin-top: 9px; text-align: center; }
+.card-media { position: relative; margin: 22px 0; min-height: 100px; flex: 1; background: #f0efec; }
+.card-media > img, .card-media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card-media.media-contain { background: transparent; }
+.card-media.media-contain > img, .card-media.media-contain > video { object-fit: contain; }
+.card-media > video { cursor: default; }
+.card-media-credit { position: absolute; left: 5px; bottom: 5px; padding: 2px 5px; background: #fffef9ed; color: #34312d; font-size: 10px; line-height: 1.5; }
+.card-media-credit:hover { text-decoration: underline; }
+.card-video-controls { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.card-media:is(:hover, :focus-within) .card-video-controls, .card-media[data-paused=true] .card-video-controls, .card-media[data-muted=false] .card-video-controls { opacity: 1; pointer-events: auto; }
+.media-control { position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #d8d4ce; border-radius: 50%; background: #fffef9f5; color: #080808; }
+.media-control .icon { grid-area: 1 / 1; width: 19px; height: 19px; }
+.media-control::after { content: attr(aria-label); position: absolute; right: 0; bottom: calc(100% + 7px); width: max-content; max-width: 150px; padding: 4px 8px; border-radius: 3px; background: #080808; color: #fff; font-size: 11px; line-height: 1.5; opacity: 0; pointer-events: none; }
+.media-control:is(:hover, :focus-visible)::after { opacity: 1; }
+.card-media[data-paused=true] .video-play .icon:last-child, .card-media:not([data-paused=true]) .video-play .icon:first-child,
+.card-media[data-muted=true] .video-sound .icon:last-child, .card-media:not([data-muted=true]) .video-sound .icon:first-child { visibility: hidden; }
+@media (hover: none), (pointer: coarse) {
+  .card-video-controls { opacity: 1; pointer-events: auto; }
+  .media-control { width: 44px; height: 44px; }
+}
 .card-pagination { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; }
 .draw-card { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-width: 170px; min-height: 46px; padding: 10px 24px; border: 1px solid var(--ink); border-radius: 0; font-size: 15px; font-weight: 600; transition: background .2s, color .2s; }
 .draw-card:hover { background: var(--ink); color: var(--paper); }

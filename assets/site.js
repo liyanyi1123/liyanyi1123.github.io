@@ -244,24 +244,104 @@
   let currentCard = 0;
   let drawPile = [];
   const seenCards = new Set([0]);
+  const cardVideos = [...document.querySelectorAll('.card-media video')];
+  const visibleVideos = new Set();
+  const pausedVideos = new WeakSet();
+  const manuallyPlayedVideos = new WeakSet();
+
+  function updateVideoControls(video) {
+    const media = video.closest('.card-media');
+    media.dataset.paused = String(video.paused);
+    media.dataset.muted = String(video.muted);
+    const english = root.dataset.language === 'en';
+    const playLabel = video.paused ? (english ? 'Play video' : '播放视频') : (english ? 'Pause video' : '暂停视频');
+    const soundLabel = video.muted ? (english ? 'Turn sound on' : '开启声音') : (english ? 'Mute video' : '关闭声音');
+    for (const [selector, label] of [['.video-play', playLabel], ['.video-sound', soundLabel]]) {
+      const button = media.querySelector(selector);
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+    media.querySelector('.video-sound').setAttribute('aria-pressed', String(!video.muted));
+  }
+  function playCardVideo(video) {
+    if (!video.getAttribute('src')) video.src = video.dataset.src;
+    video.play().catch(() => updateVideoControls(video));
+  }
+  function syncCardVideos() {
+    for (const video of cardVideos) {
+      const card = video.closest('.profile-card');
+      const active = !document.hidden && !dialogs.some(dialog => dialog.open)
+        && !card.hidden && card.dataset.flipped !== 'true' && visibleVideos.has(video);
+      if (!active) {
+        video.pause();
+        video.muted = true;
+      } else if (!pausedVideos.has(video) && (!reducedMotion.matches || manuallyPlayedVideos.has(video))) {
+        playCardVideo(video);
+      } else video.pause();
+      updateVideoControls(video);
+    }
+  }
+  const mediaObserver = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+      if (isIntersecting && intersectionRatio >= .15) visibleVideos.add(target);
+      else visibleVideos.delete(target);
+    });
+    syncCardVideos();
+  }, { threshold: [0, .15] });
+  cardVideos.forEach(video => {
+    const media = video.closest('.card-media');
+    video.muted = true;
+    for (const event of ['play', 'pause', 'volumechange', 'error']) video.addEventListener(event, () => updateVideoControls(video));
+    media.querySelector('.video-play').addEventListener('click', () => {
+      if (video.paused) {
+        pausedVideos.delete(video);
+        manuallyPlayedVideos.add(video);
+        playCardVideo(video);
+      } else {
+        pausedVideos.add(video);
+        video.pause();
+      }
+    });
+    media.querySelector('.video-sound').addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted) {
+        pausedVideos.delete(video);
+        manuallyPlayedVideos.add(video);
+        playCardVideo(video);
+      }
+      updateVideoControls(video);
+    });
+    updateVideoControls(video);
+    mediaObserver.observe(video);
+  });
+  document.addEventListener('visibilitychange', syncCardVideos);
+  window.addEventListener('pageshow', syncCardVideos);
+  window.addEventListener('pagehide', () => cardVideos.forEach(video => { video.pause(); video.muted = true; }));
+  reducedMotion.addEventListener('change', syncCardVideos);
+  const dialogObserver = new MutationObserver(syncCardVideos);
+  dialogs.forEach(dialog => dialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
 
   function updateCardStatus() {
     const card = cards[currentCard];
     const title = card.querySelector(`.card-front .card-name .lang-${root.dataset.language}`).textContent;
-    const flipped = card.getAttribute('aria-pressed') === 'true';
-    card.setAttribute('aria-label', root.dataset.language === 'en'
-      ? `${title}. ${flipped ? 'Return to front' : 'Flip card'}`
-      : `${title}。${flipped ? '返回正面' : '翻面'}`);
+    const flipped = card.dataset.flipped === 'true';
+    card.setAttribute('aria-label', title);
     cardStatus.textContent = root.dataset.language === 'en'
       ? `Card ${currentCard + 1} of ${cards.length}: ${title}. ${flipped ? 'Back' : 'Front'}.`
       : `第 ${currentCard + 1} 张，共 ${cards.length} 张：${title}。${flipped ? '背面' : '正面'}。`;
   }
   function setFlipped(card, flipped) {
-    card.setAttribute('aria-pressed', String(flipped));
+    const moveFocus = card.contains(document.activeElement);
+    card.dataset.flipped = String(flipped);
+    card.querySelectorAll('.card-flip').forEach(button => button.setAttribute('aria-pressed', String(flipped)));
     card.querySelector('.card-front').setAttribute('aria-hidden', String(flipped));
     card.querySelector('.card-back').setAttribute('aria-hidden', String(!flipped));
+    card.querySelector('.card-front').inert = flipped;
+    card.querySelector('.card-back').inert = !flipped;
     if (flipped) card.setAttribute('aria-describedby', card.querySelector('.card-back-content').id);
     else card.removeAttribute('aria-describedby');
+    if (moveFocus) card.querySelector(`${flipped ? '.card-back' : '.card-front'} .card-flip`).focus({ preventScroll: true });
+    syncCardVideos();
   }
   function showCard(index) {
     cards[currentCard].hidden = true;
@@ -289,11 +369,15 @@
   document.querySelectorAll('[data-draw]').forEach(button => button.addEventListener('click', drawCard));
   document.querySelector('.previous-card').addEventListener('click', () => showCard(currentCard - 1));
   document.querySelector('.next-card').addEventListener('click', () => showCard(currentCard + 1));
-  cards.forEach(card => card.addEventListener('click', () => {
-    setFlipped(card, card.getAttribute('aria-pressed') !== 'true');
+  cards.forEach(card => card.addEventListener('click', event => {
+    if (event.target.closest('a, video, .media-control')) return;
+    setFlipped(card, card.dataset.flipped !== 'true');
     updateCardStatus();
   }));
-  languageButtons.forEach(button => button.addEventListener('click', updateCardStatus));
+  languageButtons.forEach(button => button.addEventListener('click', () => {
+    updateCardStatus();
+    cardVideos.forEach(updateVideoControls);
+  }));
   updateCardStatus();
 
   document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', () => {
@@ -329,15 +413,33 @@
   });
 
   const video = document.querySelector('#culture-video');
+  // Stop inline project playback whenever its screen is no longer being viewed.
+  let projectVisible = false;
+  const stopInactiveProject = () => {
+    if (!projectVisible || document.hidden || dialogs.some(dialog => dialog.open)) {
+      video.pause();
+      video.muted = true;
+    }
+  };
+  new IntersectionObserver(entries => {
+    projectVisible = entries[0].isIntersecting && entries[0].intersectionRatio >= .15;
+    stopInactiveProject();
+  }, { threshold: [0, .15] }).observe(video);
+  document.addEventListener('visibilitychange', stopInactiveProject);
+  window.addEventListener('pagehide', () => { video.pause(); video.muted = true; });
+  const projectDialogObserver = new MutationObserver(stopInactiveProject);
+  dialogs.forEach(dialog => projectDialogObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
   const demoButtons = [...document.querySelectorAll('[data-demo]')];
   demoButtons.forEach(button => button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') === 'true') return;
     video.pause();
+    video.muted = true;
     const base = `/demos/culturalweaver/${button.dataset.demo}`;
     video.poster = `${base}.jpg`;
     video.querySelector('source').src = `${base}.mp4`;
     video.querySelector('a').href = `${base}.mp4`;
     video.load();
     demoButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    video.play().catch(() => {});
   }));
 })();

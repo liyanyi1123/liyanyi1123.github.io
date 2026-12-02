@@ -5,7 +5,7 @@
 GitHub Pages 从 main 分支根目录发布静态网站。主页支持完整中英文切换并记忆选择。
 整站沿用六张插画参考图的风格，展示自我介绍、教育背景、实习经历、CultureWeave、
 技能与爱好和联系方式。四段实习分别占主页内一个整屏，附公司 logo 和前后导航。
-完整经历、学术成果与视频在六个阅读层中展示。
+完整经历、项目文字与学术成果在六个阅读层中展示；作品集主屏直接展示三段可切换的视频。
 顶部导航连接关于我、教育背景、工作经历、作品集、技能与爱好、联系我六个模块，
 并提供中文简历 PDF 下载；窄屏通过菜单展开导航。
 主页按九屏上下滑动切换，支持滚轮、触屏滑动、顶部导航和翻页按钮；电脑端按钮在右下角，手机端位于每页内容末尾。
@@ -24,13 +24,18 @@ Research 和 Career 不再作为独立分类；旧路径 `/research/` 和 `/care
 `srcset` 选择合适尺寸。实习使用独立的人像裁切图，原始图片继续保留。
 实习布局与联系方式样式位于 `assets/experience.css`，公司 logo 位于 `assets/brands/`。
 Instagram 账号维护在 `content/profile.json` 的 `instagram` 字段。
+学校 logo 位于各教育条目名称上方。联系页的低调更新日期来自 `content/profile.json` 的 `updatedAt` 字段。
 图片与图标来源及处理方式见 `docs/asset-sources.md`。
-技能与爱好卡片维护在 `content/cards.json`，包含六张技能卡和三张爱好卡。
+技能与爱好卡片维护在 `content/cards.json`，包含六张技能卡和四张爱好卡。
 抽卡区沿用整站的手绘插画、黑色大字和纸白背景；当前卡牌与两层细线纸牌组成牌堆。
 原高速公路检测项目已从网页内容中删除，其花束插画复用在抽卡区。
 卡片支持随机抽取、前后翻页、点击或键盘翻面；每轮随机抽取不会重复。
-爱好图片暂用 `assets/cards/image-placeholder.svg`，替换 JSON 中的 `image`
-和中英文 `imageAlt` 后重新构建即可。图片下方的占位说明位于页面模板中。
+照片、视频和封面位于 `assets/cards/`；多模态生成使用已有 CultureWeave 项目画面。
+JSON 中的 `image` 指定图片或视频封面，`video` 指定可选视频，`imageAlt` 保存双语描述，
+`imageFit: "contain"` 保留完整画面，`imageSource` 为外部配图显示来源链接。
+可见视频默认静音循环播放，悬浮或键盘聚焦时显示播放和声音按钮，触屏端一直显示。
+翻面、换卡、离开页面或打开阅读层时暂停并静音；减少动态效果模式下需手动播放。
+每次构建为样式与脚本生成内容版本号，避免旧缓存与新页面混用。
 卡片样式位于 `assets/cards.css`，下载文件位于 `assets/resume/liyanyi-resume.pdf`。
 所有新文案和交互使用 HTML 实现，不依赖生图 API。
 版式约定与验证要点见 `docs/design-reference.md`。

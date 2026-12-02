@@ -60,3 +60,53 @@ h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{font-weight:800;line-height:1.18}a{color:inhe
 @media(min-width:761px) and (max-width:980px){.school-1{top:69%}}
 @media(max-width:380px){.education{height:1070px}.school-0{top:650px}.school-1{top:830px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+.cover-wordmark, .cover-role { white-space: nowrap; }
+.school-logo { position: absolute; left: 0; bottom: calc(100% + 18px); width: 100px; height: 64px; object-fit: contain; object-position: left center; }
+.culture-copy { position: absolute; left: 58%; top: 16%; width: 36%; }
+.culture-copy h2 { font: 900 46px/1.15 var(--display); white-space: nowrap; }
+.culture-copy h3 { margin-top: 16px; font-size: 19px; line-height: 1.5; white-space: nowrap; }
+.culture-copy .demo-gallery { margin-top: 28px; }
+.culture-copy > .reading-link { margin-top: 8px; }
+.reading-dialog-text { max-width: 1040px; }
+.reading-dialog-text .reading-layout { display: block; }
+.site-updated { position: absolute; left: 6.4%; bottom: 20px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+@media (min-width: 761px) {
+  .cover-note { left: 75.5%; width: 21%; font-size: 15px; line-height: 1.6; }
+  .cover-role { left: auto; right: 6%; }
+}
+@media (min-width: 761px) and (max-width: 1250px) {
+  .culture-copy h2 { font-size: 38px; }
+  .culture-copy h3 { font-size: 16px; }
+  .school-logo { width: 88px; height: 56px; bottom: calc(100% + 14px); }
+  .cover-note { font-size: 14px; }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .culture-copy h2 { font-size: 30px; }
+  .culture-copy h3 { font-size: 14px; }
+  .school-logo { width: 76px; height: 48px; }
+  .cover-note { left: 73%; width: 24%; }
+}
+@media (max-width: 760px) {
+  .introduction { height: 850px; }
+  .school-logo { position: static; width: 94px; height: 60px; margin-bottom: 16px; }
+  .education { height: 1350px; }
+  .education-note { top: 550px; left: 6%; width: 88%; text-align: left; }
+  .education-note p { font-size: 15px; line-height: 1.6; }
+  .school-0 { top: 760px; }
+  .school-1 { top: 1040px; }
+  .cultureweave { padding: 520px 6% 36px; min-height: 0; }
+  .culture-copy { position: relative; inset: auto; width: 100%; }
+  .culture-copy h2 { font-size: 36px; }
+  .culture-copy h3 { font-size: 17px; margin-top: 12px; }
+  .culture-copy .demo-gallery { margin-top: 22px; }
+  .culture-copy .demo-options { margin-top: 6px; }
+  .site-updated { left: 6%; bottom: 12px; font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .culture-copy h2 { font-size: 32px; }
+  .culture-copy h3 { font-size: 14px; }
+  .school-0 { top: 780px; }
+  .school-1 { top: 1100px; }
+  .education { height: 1430px; }
+}

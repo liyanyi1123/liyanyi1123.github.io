@@ -1,19 +1,22 @@
 {
   "name": {"zh": "李彦毅", "en": "Li Yanyi"},
-  "role": {"zh": "AI 产品 · 数据产品", "en": "AI & Data Products"},
-  "intro": {"zh": "关注大模型、知识图谱与文化生成。把想法做成产品，也把好奇留给世界。", "en": "Exploring language models, knowledge graphs and cultural creation. Turning ideas into products, and staying curious."},
+  "role": {"zh": "AI 产品", "en": "AI Products"},
+  "intro": {"zh": "四段 AI 产品经理实习经历，兼具通信与理工科背景。理解技术边界，洞察用户需求，推动 AI 产品从想法走向落地。", "en": "Four AI product management internships, grounded in telecommunications and engineering. Connecting technical insight with user needs to turn AI ideas into working products."},
+  "updatedAt": "2026-12-02",
   "email": "liyanyi1123@163.com",
   "phone": "19800332065",
   "instagram": "liyanyi1123",
   "education": [
     {
       "school": {"zh": "香港科技大学", "en": "The Hong Kong University of Science and Technology"},
+      "logo": "/assets/brands/hkust.svg",
       "faculty": {"zh": "工程学院", "en": "School of Engineering"},
-      "degree": {"zh": "硕士 · 信息与通信工程", "en": "Master's · Information and Communication Engineering"},
+      "degree": {"zh": "硕士 · 信息与通信工程", "en": "Master of Science in Telecommunications"},
       "date": "2025.09 - 2026.10"
     },
     {
       "school": {"zh": "北京邮电大学", "en": "Beijing University of Posts and Telecommunications"},
+      "logo": "/assets/brands/bupt.png",
       "faculty": {"zh": "人工智能学院", "en": "School of Artificial Intelligence"},
       "degree": {"zh": "本科 · 信息工程", "en": "Bachelor's · Information Engineering"},
       "date": "2020.09 - 2024.06",
