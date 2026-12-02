@@ -46,7 +46,6 @@ const experiencePages = profile.experience.map((entry, index) => {
   return `<div class="page-screen" data-page="experience-${entry.id}"><section class="experience-page" id="experience-${entry.id}" aria-labelledby="experience-${entry.id}-title">
     <div class="experience-visual" aria-hidden="true"><img class="spread-art" src="/assets/art/${escape(illustration.name)}-800.webp" srcset="/assets/art/${escape(illustration.name)}-800.webp 800w, /assets/art/${escape(illustration.name)}-1600.webp 1600w" sizes="(max-width: 760px) max(100vw, 440px), max(720px, calc(100svh - 88px))" width="${illustration.width}" height="${illustration.height}" alt="" loading="lazy" decoding="async"><span class="experience-page-number">${String(index + 1).padStart(2, '0')}</span><p class="experience-page-label">${pair('工作经历','EXPERIENCE')}</p></div>
     <article class="experience-copy">
-      <p class="experience-kicker"><span>${String(index + 1).padStart(2, '0')} / 04</span></p>
       <div class="company-heading"><img class="company-logo" src="${escape(entry.logo)}" width="52" height="52" alt="" loading="lazy"><div class="company-line"><h2 id="experience-${entry.id}-title">${text(entry.company)}</h2><span class="company-separator" aria-hidden="true">-</span><p class="experience-team">${text(entry.team)}</p></div></div>
       <div class="experience-meta"><span>${text(entry.role)}</span><span class="date">${entry.date}</span></div>
       <p class="experience-summary">${text(entry.summary)}</p>
