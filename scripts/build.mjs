@@ -146,17 +146,16 @@ const html = `<!doctype html>
     <div class="page-screen" data-page="contact">
     <section class="spread contact" id="contact" data-nav-section aria-labelledby="contact-title">
       ${art('contact','抱着猫的短发女孩 / A short-haired girl holding a cat')}
-      <h2 class="contact-title" id="contact-title">${pair('保持','LET’S')}<br>${pair('联系','TALK')}</h2>
-      <div class="contact-info"><p>${pair('关于产品、技术，','About products, technology,')}<br>${pair('或一个新的想法。','or a new idea.')}</p>
+      <h2 class="contact-title" id="contact-title">${pair('保持联系','LET’S TALK')}</h2>
+      <div class="contact-info"><p>${pair('关于产品、技术，或一个新的想法。','About products, technology, or a new idea.')}</p>
         <div class="contact-channels">
           <a class="contact-channel" href="mailto:${profile.email}"><img src="/assets/icons/mail.svg" width="22" height="22" alt=""><span><span class="contact-label">Email</span><span class="contact-value">${profile.email}</span></span></a>
           <div class="contact-channel"><img src="/assets/icons/wechat.svg" width="22" height="22" alt=""><span><span class="contact-label">${pair('微信 / 手机','WeChat / Phone')}</span><span class="contact-phone-value"><a class="contact-value" href="tel:+86${profile.phone}">${profile.phone}</a><button class="icon-button copy-phone" type="button" data-copy="${profile.phone}" aria-label="复制手机号和微信号 / Copy phone and WeChat number" title="复制 / Copy">${icon('copy')}</button></span></span></div>
           <a class="contact-channel" href="https://www.instagram.com/${escape(profile.instagram)}/" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/instagram.svg" width="22" height="22" alt=""><span><span class="contact-label">Instagram</span><span class="contact-value">@${escape(profile.instagram)}</span></span></a>
         </div><p class="copy-status" role="status" aria-live="polite"></p>
       </div>
-      <p class="contact-rail" lang="en">LET’S<br>KEEP IN<br>TOUCH</p>
-      <p class="contact-wordmark">LI<br>YANYI</p>
-      <a class="contact-mark monogram" href="#introduction" aria-label="返回首页 / Back to introduction" title="返回首页 / Back to introduction">Y</a>
+      <p class="contact-rail" lang="en">LET’S KEEP IN TOUCH</p>
+      <p class="contact-wordmark"><span lang="en">${escape(profile.name.en.toUpperCase())}</span><span class="contact-name-zh" lang="zh-CN">${escape(profile.name.zh)}</span></p>
       <div class="closing"><p>${pair('期待与你相识','GO STRAIGHT')}</p><strong>${pair('谢谢','THANKS')}</strong></div>
     </section>
     ${pageFooter('contact')}</div>
