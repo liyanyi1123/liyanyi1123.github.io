@@ -20,6 +20,19 @@ Processing uses the official Real-ESRGAN SRVGGNetCompact architecture with 32 co
 
 Super-resolution estimates detail and sharpens edges; the generated pixel dimensions do not represent recovered original detail. The watercolor and pencil texture is retained where possible.
 
+## Individual experience illustrations
+
+Selected by the user on 2026-12-02 from the numbered candidate preview. The public collection credits PDOHK: `https://k.sina.cn/article_3851597278_pe592b5de027011idk.html`. Titles below are descriptive labels, not verified artwork titles. The source is not an open-license asset collection; publication rights have not been independently verified.
+
+| Experience | Selected candidate | Source image | Website asset stem |
+| --- | --- | --- | --- |
+| Zhaolian Finance | 01, flower-petal dress | Collection image 3, 700 x 704 | `experience-zhaolian` |
+| Kuaishou | 02, red flowers | Collection image 5, 700 x 768 | `experience-kuaishou` |
+| ByteDance AML | 03, blue skirt | Collection image 14, 700 x 831 | `experience-bytedance-aml` |
+| ByteDance Data | 04, raised hand | Collection image 15, 700 x 824 | `experience-bytedance-data` |
+
+Each image has local 800px and 1600px WebP versions for responsive delivery. Processing uses the same local Real-ESRGAN model and 0.7 denoising blend documented above. Only edge-connected paper regions are matched to the page's background; the full composition and signatures remain visible. These outputs are enhanced previews, not newly obtained high-resolution originals.
+
 ## Employer marks
 
 Marks are used to identify the employers in the user's internship history. All files are stored locally to avoid third-party requests during page loads.
