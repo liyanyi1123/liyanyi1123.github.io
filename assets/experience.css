@@ -12,10 +12,11 @@
   background: #fdf9f7;
   border-top: 1px solid #eee5e0;
 }
-.experience-visual { position: absolute; inset: 0 auto 0 0; width: 46%; overflow: hidden; z-index: -1; }
-.experience-visual .spread-art { inset: 10% 0 10% 17%; width: 83%; height: 80%; object-fit: contain; object-position: center; }
-.experience-page-number { position: absolute; left: 9%; top: 9%; font-size: 80px; line-height: 1; font-weight: 400; }
-.experience-page-label { position: absolute; left: 9%; bottom: 6%; font: 900 32px/1.2 var(--display); }
+.experience-visual { position: absolute; inset: 0 auto 0 0; width: 47%; overflow: hidden; z-index: -1; }
+.experience-visual .spread-art { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+#experience-bytedance-data .spread-art { object-position: 65% center; }
+.experience-page-number { position: absolute; left: 24px; top: 16px; font-size: 80px; line-height: 1; font-weight: 400; }
+.experience-page-label { position: absolute; left: 6%; bottom: 6%; font: 900 32px/1.2 var(--display); }
 .experience-copy { grid-column: 2; width: 100%; max-width: 620px; padding-left: 42px; }
 .experience-kicker { display: flex; justify-content: flex-end; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
 .experience-kicker > span:last-child { font-variant-numeric: tabular-nums; }
@@ -67,6 +68,7 @@ a.contact-channel:hover .contact-value { text-decoration: underline; text-underl
 @media (min-width: 761px) and (max-width: 1100px) {
   .experience-page { padding: 56px 5%; grid-template-columns: 43% minmax(0, 57%); }
   .experience-visual { width: 43%; }
+  .experience-visual .spread-art { top: 50%; height: min(100%, 80vw); transform: translateY(-50%); }
   .experience-copy { padding-left: 26px; }
   .company-heading { gap: 14px; }
   .company-heading h2, html[data-language=en] .company-heading h2 { font-size: 28px; }
@@ -85,9 +87,9 @@ a.contact-channel:hover .contact-value { text-decoration: underline; text-underl
 
 @media (max-width: 760px) {
   .experience-page { display: block; min-height: calc(100svh - 88px); padding: 0 24px 38px; }
-  .experience-visual { position: relative; width: calc(100% + 48px); height: 335px; margin-inline: -24px; }
-  .experience-visual .spread-art { inset: 4% 0 4% 28%; width: 72%; height: 92%; max-width: 100%; transform: none; object-fit: contain; }
-  .experience-page-number { top: 38px; left: 28px; font-size: 68px; }
+  .experience-visual { position: relative; width: calc(100% + 48px); height: 440px; margin-inline: -24px; }
+  .experience-visual .spread-art { inset: 0; width: 100%; height: 100%; max-width: 100%; transform: none; }
+  .experience-page-number { top: 16px; left: 24px; font-size: 52px; }
   .experience-page-label { top: auto; bottom: 22px; left: 28px; font-size: 26px; }
   .experience-copy { max-width: 540px; margin-inline: auto; padding: 25px 0 0; }
   .experience-kicker { margin-bottom: 20px; }
