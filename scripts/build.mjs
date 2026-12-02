@@ -1,6 +1,15 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 
 const root = new URL('../', import.meta.url);
+// Keep each page release paired with its styles and behavior in browser caches.
+const assetUrls = Object.fromEntries(await Promise.all(
+  ['site.css', 'cards.css', 'experience.css', 'pages.css', 'site.js'].map(async name => {
+    const content = await readFile(new URL(`assets/${name}`, root));
+    const version = createHash('sha256').update(content).digest('hex').slice(0, 12);
+    return [name, `/assets/${name}?v=${version}`];
+  })
+));
 const profile = JSON.parse(await readFile(new URL('content/profile.json', root), 'utf8'));
 const cards = JSON.parse(await readFile(new URL('content/cards.json', root), 'utf8'));
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -93,12 +102,12 @@ const html = `<!doctype html>
   <meta property="og:image" content="https://liyanyi1123.github.io/assets/art/introduction.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/art/introduction-hd-1600.webp" imagesrcset="${artSet('introduction')}" imagesizes="${artSizes}" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/cards.css">
-  <link rel="stylesheet" href="/assets/experience.css">
-  <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="${assetUrls['site.css']}">
+  <link rel="stylesheet" href="${assetUrls['cards.css']}">
+  <link rel="stylesheet" href="${assetUrls['experience.css']}">
+  <link rel="stylesheet" href="${assetUrls['pages.css']}">
   <script>try{const language=localStorage.getItem('language')==='en'?'en':'zh';document.documentElement.dataset.language=language;document.documentElement.lang=language==='en'?'en':'zh-CN';}catch{}</script>
-  <script src="/assets/site.js" defer></script>
+  <script src="${assetUrls['site.js']}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">${pair('跳转到正文','Skip to content')}</a>
