@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://liyanyi1123.github.io/sitemap-index.xml
+Sitemap: https://yanyili.space/sitemap-index.xml

@@ -1,6 +1,6 @@
 # 李彦毅 · Li Yanyi
 
-- 个人主页：https://liyanyi1123.github.io/
+- 个人主页：https://yanyili.space/
 
 GitHub Pages 从 main 分支根目录发布静态网站。主页支持完整中英文切换并记忆选择。
 整站沿用六张插画参考图的风格，展示自我介绍、教育背景、实习经历、CultureWeave、

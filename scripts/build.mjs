@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const root = new URL('../', import.meta.url);
+const siteUrl = 'https://yanyili.space';
 // Keep each page release paired with its styles and behavior in browser caches.
 const assetUrls = Object.fromEntries(await Promise.all(
   ['site.css', 'cards.css', 'experience.css', 'pages.css', 'site.js'].map(async name => {
@@ -96,13 +97,13 @@ const html = `<!doctype html>
   <meta name="color-scheme" content="light">
   <title>李彦毅 · Li Yanyi</title>
   <meta name="description" content="李彦毅的个人网站：理工科背景、四段 AI 产品经理实习经历、CultureWeave 和项目作品。Li Yanyi's illustrated portfolio and bilingual resume.">
-  <link rel="canonical" href="https://liyanyi1123.github.io/">
+  <link rel="canonical" href="${siteUrl}/">
   <link rel="icon" type="image/svg+xml" href="/liyanyi-mark.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="李彦毅 · Li Yanyi">
   <meta property="og:description" content="保持好奇，把想法变成产品。Stay curious. Turn ideas into products.">
-  <meta property="og:url" content="https://liyanyi1123.github.io/">
-  <meta property="og:image" content="https://liyanyi1123.github.io/assets/art/introduction.webp">
+  <meta property="og:url" content="${siteUrl}/">
+  <meta property="og:image" content="${siteUrl}/assets/art/introduction.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/art/introduction-hd-1600.webp" imagesrcset="${artSet('introduction')}" imagesizes="${artSizes}" as="image" fetchpriority="high">
   <link rel="stylesheet" href="${assetUrls['site.css']}">
