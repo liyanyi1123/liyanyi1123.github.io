@@ -20,10 +20,10 @@
 .experience-copy { grid-column: 2; width: 100%; max-width: 620px; padding-left: 42px; }
 .company-heading { display: flex; align-items: center; gap: 18px; }
 .company-logo { width: 52px; height: 52px; flex: 0 0 52px; object-fit: contain; }
-.company-line { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.company-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; min-width: 0; }
 .company-heading h2 { font: 800 42px/1.18 var(--display); white-space: nowrap; }
 .company-separator { font-size: 18px; }
-.experience-team { font-size: 18px; white-space: nowrap; }
+.experience-team { font-size: 18px; }
 html[data-language=en] .company-heading h2 { font-size: 32px; }
 .experience-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 10px; font-size: 15px; }
 .experience-meta .date { font-size: 14px; }
@@ -31,7 +31,7 @@ html[data-language=en] .company-heading h2 { font-size: 32px; }
 .experience-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 30px 0 20px; padding-top: 25px; border-top: 1px solid #ded5cf; }
 .experience-metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 9px; }
 .experience-metrics dt { font-size: 14px; line-height: 1.5; color: #706660; }
-.experience-metrics dd { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 600; }
+.experience-metrics dd { margin: 0; font-size: 36px; line-height: 1.1; font-weight: 600; }
 .experience-copy > .reading-link { font-size: 15px; }
 .experience-pagination { display: flex; justify-content: flex-end; align-items: center; gap: 22px; margin-top: 22px; }
 .experience-pagination > span { font-size: 13px; font-variant-numeric: tabular-nums; color: #706660; }

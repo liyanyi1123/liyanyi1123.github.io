@@ -10,7 +10,7 @@
     "title": {"zh": "AI 产品设计", "en": "AI Product Design"},
     "subtitle": {"zh": "需求洞察 · MVP · 产品落地", "en": "User needs · MVPs · Delivery"},
     "description": {"zh": "把真实业务问题转化为可验证的 AI 产品方案，串联需求、交互流程、功能优先级与上线验收。", "en": "Turn business problems into testable AI product proposals, connecting user needs, interaction flows, feature priorities and launch acceptance."},
-    "evidence": {"zh": "在快手参与 ITSM 与 Kit 产品设计，从 0 到 1 规划三阶 MVP；在招联金融设计辅助辨证 Agent 的问诊流程。", "en": "Designed a three-stage MVP for Kuaishou's ITSM and Kit products, and consultation flows for Zhaolian Finance's diagnostic-support agent."}
+    "evidence": {"zh": "在快手从 0 到 1 策划客服 AI 质检方案，制定三阶段演进路径并推动 MVP 落地；在招联金融参与辅助辨证 Agent 的产品功能与算法方案设计。", "en": "Planned Kuaishou's AI customer-service QA solution, defining a three-stage roadmap and driving MVP delivery; contributed to product and algorithm design for Zhaolian Finance's diagnostic-support agent."}
   },
   {
     "id": "prompt-workflows",
@@ -21,9 +21,9 @@
     "mark": "LLM",
     "eyebrow": "PROMPTS & WORKFLOWS",
     "title": {"zh": "Prompt 与工作流", "en": "Prompts & Workflows"},
-    "subtitle": {"zh": "动态 Prompt 链 · Agent 交互", "en": "Prompt chains · Agent interactions"},
-    "description": {"zh": "围绕任务设计提示词与多阶段流程，让大模型输出更稳定，也让交互有明确的状态与结束条件。", "en": "Design prompts and multi-stage workflows for reliable model outputs, with clear interaction states and stopping conditions."},
-    "evidence": {"zh": "在快手设计动态 Prompt 链，将输出与理想集之间的 Gap 降低 63%；设计主诉解析、缺项识别与定向追问流程。", "en": "Built dynamic prompt chains at Kuaishou that reduced the gap to reference answers by 63%, and designed parsing, missing-field detection and targeted follow-up flows."}
+    "subtitle": {"zh": "任务编排 · 知识补全 · 人工复核", "en": "Orchestration · Retrieval · Human review"},
+    "description": {"zh": "围绕业务任务组织大模型与工具的多阶段流程，将知识抽取、结果校验和人工反馈连接起来。", "en": "Organize models and tools into multi-stage business workflows that connect knowledge extraction, output validation and human feedback."},
+    "evidence": {"zh": "在招联金融设计联网检索、医学知识抽取、实体关系对齐与人工复检的知识补全流程；在 CultureWeave 中串联脚本、关键帧与视频生成。", "en": "Designed Zhaolian Finance's knowledge-completion workflow across web retrieval, medical extraction, entity alignment and manual review; connected script, keyframe and video generation in CultureWeave."}
   },
   {
     "id": "knowledge-graphs",
@@ -50,7 +50,7 @@
     "title": {"zh": "模型评测与数据质量", "en": "Model Evaluation & Data Quality"},
     "subtitle": {"zh": "效果评测 · 数据清洗 · 智能标注", "en": "Evaluation · Data quality · Annotation"},
     "description": {"zh": "从回答质量、功能完整性与数据质量出发评估 AI 效果，将问题定位和人工反馈转化为产品迭代依据。", "en": "Evaluate response quality, functional completeness and data quality, using error analysis and human feedback to guide product iterations."},
-    "evidence": {"zh": "在字节跳动参与客服 Agent 评测与智能预标注工具设计，减少人工操作步骤 60%；在快手参与 AI 质检数据清洗与质量控制。", "en": "Evaluated support agents and helped design pre-annotation tools at ByteDance, reducing manual steps by 60%; cleaned and quality-checked AI QA data at Kuaishou."}
+    "evidence": {"zh": "在快手构建 1,000 条质检评测集，完成 Qwen3-8B 选型；在字节跳动设计 AI 预标注，单条标注耗时下降 90%，采纳率达 87%。", "en": "Built a 1,000-item QA evaluation set and selected Qwen3-8B at Kuaishou; designed AI pre-annotation at ByteDance, reducing time per item by 90% with an 87% acceptance rate."}
   },
   {
     "id": "multimodal-generation",
@@ -63,7 +63,7 @@
     "title": {"zh": "多模态生成", "en": "Multimodal Generation"},
     "subtitle": {"zh": "脚本 · 图像 · 视频", "en": "Scripts · Images · Video"},
     "description": {"zh": "把文本创意、视觉表达与视频创作连接起来，关注生成内容的一致性、可控性和文化来源。", "en": "Connect written ideas, visual expression and video creation, with attention to consistency, controllability and cultural sources."},
-    "evidence": {"zh": "独立开发 CultureWeave，集成 DeepSeek、Seedream 与 Seedance，串联脚本、关键帧与视频合成，帧间 LPIPS 降低 19.6%。", "en": "Independently built CultureWeave with DeepSeek, Seedream and Seedance, connecting scripts, keyframes and video synthesis and reducing inter-frame LPIPS by 19.6%."}
+    "evidence": {"zh": "独立开发 CultureWeave，串联 DeepSeek、Seedream 与 Seedance；以知识图谱约束生成，文化准确度提升 60%，帧间 LPIPS 降低 19.6%。", "en": "Independently built CultureWeave with DeepSeek, Seedream and Seedance; knowledge-guided generation improved cultural accuracy by 60% and reduced inter-frame LPIPS by 19.6%."}
   },
   {
     "id": "ai-development",

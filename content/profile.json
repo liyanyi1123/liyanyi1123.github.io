@@ -1,8 +1,8 @@
 {
   "name": {"zh": "李彦毅", "en": "Li Yanyi"},
   "role": {"zh": "AI 产品", "en": "AI Products"},
-  "intro": {"zh": "四段 AI 产品经理实习经历，兼具通信与理工科背景。理解技术边界，洞察用户需求，推动 AI 产品从想法走向落地。", "en": "Four AI product management internships, grounded in telecommunications and engineering. Connecting technical insight with user needs to turn AI ideas into working products."},
-  "updatedAt": "2026-12-02",
+  "intro": {"zh": "四段 AI 与数据产品实习经历，兼具通信与理工科背景。理解技术边界，洞察用户需求，推动 AI 产品从想法走向落地。", "en": "Four internships in AI and data products, grounded in telecommunications and engineering. Connecting technical insight with user needs to turn AI ideas into working products."},
+  "updatedAt": "2026-12-15",
   "email": "liyanyi1123@163.com",
   "phone": "19800332065",
   "instagram": "liyanyi1123",
@@ -30,18 +30,17 @@
       "id": "zhaolian",
       "illustration": {"name": "experience-zhaolian", "width": 1600, "height": 1609},
       "logo": "/assets/brands/zhaolian.png",
-      "team": {"zh": "人工智能研发中心", "en": "AI R&D Center"},
+      "team": {"zh": "AI 研发中心", "en": "AI R&D Center"},
       "role": {"zh": "AI 产品", "en": "AI Product"},
       "date": "2026.03 - 2026.06",
-      "summary": {"zh": "参与仲思智能中医平台辅助辨证 Agent 的产品功能与算法方案设计，结合 LLM 与知识图谱，支持症状理解、知识检索、证型及方药匹配。", "en": "Designed product features and algorithm solutions for a diagnostic-support agent on the Zhongsi intelligent TCM platform, combining LLMs and knowledge graphs for symptom understanding, knowledge retrieval, and syndrome and prescription matching."},
+      "summary": {"zh": "参与仲思智能中医平台辅助辨证 Agent 的产品功能与算法方案设计，结合 LLM 与知识图谱，支持症状理解、知识检索、证型及方药匹配与辨证依据生成。", "en": "Contributed to product features and algorithm design for Zhongsi's TCM diagnostic-support agent, combining LLMs and knowledge graphs for symptom understanding, retrieval, syndrome and prescription matching, and supporting rationales."},
       "highlights": [
         {"value": "2,000+", "label": {"zh": "临床知识单元", "en": "clinical knowledge units"}},
-        {"value": "86%", "label": {"zh": "人工抽检通过率", "en": "manual review pass rate"}}
+        {"value": "86%", "label": {"zh": "全量人工复检通过率", "en": "pass rate after full manual review"}}
       ],
       "details": [
-        {"zh": "围绕糖尿病与高血压两类疾病设计图谱结构及知识抽取 Skill，明确实体、属性、关系和抽取规范，累计沉淀 2,000+ 临床知识单元。", "en": "Designed graph structures and knowledge-extraction skills for diabetes and hypertension, defining entities, attributes, relationships and extraction rules to build over 2,000 clinical knowledge units."},
-        {"zh": "设计自动联网检索与知识补全流程，借助大语言模型完成医学知识抽取及实体关系对齐，人工抽检通过率达 86%。", "en": "Designed automated web retrieval and graph-completion workflows using LLMs for medical knowledge extraction and entity-relation alignment, achieving an 86% manual review pass rate."},
-        {"zh": "设计“主诉解析—缺项识别—定向追问”交互流程，覆盖主诉、病程、伴随症状与既往史；动态更新问诊状态，过滤已答问题并设置结束规则，形成结构化记录。", "en": "Designed a consultation flow from chief-complaint parsing to missing-field detection and targeted follow-up. Updated consultation states, filtered answered questions and defined stopping rules to produce structured records."}
+        {"zh": "临床知识建设：围绕糖尿病与高血压，设计知识图谱结构与配套知识抽取 Skill，定义核心实体、属性、关联关系、抽取规范与验收标准，累计沉淀 2,000+ 临床知识单元，支撑 Agent 的知识检索与辅助辨证。", "en": "Clinical knowledge: designed graph structures and knowledge-extraction skills for diabetes and hypertension, defining entities, attributes, relationships, extraction rules and acceptance criteria. Built over 2,000 clinical knowledge units for the agent's retrieval and diagnostic support."},
+        {"zh": "知识更新闭环：针对实体与关系缺失、知识覆盖不全的问题，设计“自动联网检索—医学知识抽取—实体关系对齐—人工复检”的知识补全流程。自动补全结果经全量人工复检，通过率达 86%，提升图谱完整性与知识覆盖度。", "en": "Knowledge updates: designed a completion workflow from automated web retrieval through medical knowledge extraction and entity-relation alignment to manual review. All automatically completed results underwent manual reinspection, with an 86% pass rate, improving graph completeness and coverage."}
       ]
     },
     {
@@ -52,15 +51,15 @@
       "logo": "/assets/brands/kuaishou.svg",
       "role": {"zh": "AI 产品", "en": "AI Product"},
       "date": "2025.04 - 2025.10",
-      "summary": {"zh": "参与 ITSM 与 Kit 产品方案设计，将大模型用于客服质检、培训、自动化报表与运维数据分析。", "en": "Worked on ITSM and Kit product design, applying LLMs to customer-service quality assurance, training, automated reporting and operations analytics."},
+      "summary": {"zh": "从 0 到 1 策划 AI 客服质检方案，推进评测集建设与模型选型；参与 ITSM 建设，推动财务月报自动生成与费用追溯。", "en": "Planned an AI customer-service QA solution from scratch, built evaluation data and selected a model; contributed to ITSM with automated financial reporting and cost traceability."},
       "highlights": [
-        {"value": "98%", "label": {"zh": "质检成功率", "en": "QA success rate"}},
-        {"value": "16", "label": {"zh": "人天 / 月节省", "en": "person-days saved / month"}}
+        {"value": "74%", "label": {"zh": "质检召回率", "en": "QA recall"}},
+        {"value": "+80%", "label": {"zh": "质检效率提升", "en": "QA efficiency improvement"}}
       ],
       "details": [
-        {"zh": "从 0 到 1 设计三阶 MVP 方案，梳理质检流程与规则引擎，推动人工质检向定期抽检升级；质检成功率达 98%，准确率提升 24%，整体 NPS 提升 18%。", "en": "Designed a three-stage MVP and a QA workflow and rules engine, moving manual checks to periodic sampling. Reached 98% QA success, improved accuracy by 24% and increased overall NPS by 18%."},
-        {"zh": "负责 AI 质检数据清洗与质量控制，为模型训练和优化提供完整、准确的数据。", "en": "Cleaned and quality-checked AI QA data to provide complete, accurate inputs for model training and improvement."},
-        {"zh": "评估模型效果及算力消耗，设计动态 Prompt 链，将输出与理想集之间的 Gap 降低 63%，质检效率提升 40%，节省 16 人天 / 月。", "en": "Evaluated model quality and compute cost, and designed dynamic prompt chains that reduced the gap between outputs and reference answers by 63%. Improved QA efficiency by 40% and saved 16 person-days per month."}
+        {"zh": "客服质检方案：从 0 到 1 策划 AI 质检，设计“定期抽检—逐项判定—人工复核—培训改进”流程，梳理质检项、判定口径与抽检策略，制定三阶段演进路径并推动 MVP 落地；质检召回率提升至 74%，质检效率提升 80%，整体 NPS 提升 18%。", "en": "QA planning: designed periodic sampling, item-by-item assessment, human review and training improvement. Defined QA items, decision criteria, sampling strategies and a three-stage roadmap, and drove the MVP to delivery. QA recall reached 74%, efficiency improved by 80% and overall NPS by 18%."},
+        {"zh": "模型评测：清洗历史人工质检数据，构建覆盖 3 个质检项的 1,000 条评测集，设计问题召回率、误报率、与人工判定一致率、单条耗时及算力消耗等指标。定位偏差并调整检测策略，最终选定 Qwen3-8B，效果较基线模型提升 43%，平均单条质检耗时 80 秒。", "en": "Model evaluation: cleaned historical manual QA data and built a 1,000-item evaluation set covering three QA criteria. Evaluated recall, false positives, agreement with human decisions, latency and compute use. Analyzed errors and refined detection strategies, selecting Qwen3-8B with a 43% improvement over the baseline and an average of 80 seconds per item."},
+        {"zh": "ITSM 建设：梳理财务月报指标、费用归属口径与核对流程，设计“数据定时汇总—月报自动生成—费用追溯—异常核对”方案，并通过监控看板呈现费用结构与变化趋势。推动月报自动生成，替代原约 2 周人工流程，费用可追溯覆盖率达到 85%。", "en": "ITSM: defined financial-report metrics, cost attribution and reconciliation workflows. Designed scheduled aggregation, automated monthly reports, cost tracing and anomaly checks, with dashboards for cost structure and trends. Automated a process previously taking about two weeks, achieving 85% cost traceability coverage."}
       ]
     },
     {
@@ -70,16 +69,15 @@
       "illustration": {"name": "experience-bytedance-aml", "width": 1600, "height": 1899},
       "logo": "/assets/brands/bytedance.png",
       "role": {"zh": "AI 产品", "en": "AI Product"},
-      "date": "2024.12 - 2025.03",
-      "summary": {"zh": "参与广告商家客服 Agent 建设，围绕模型训练、评测与标注工具，推动大模型在广告服务场景落地。", "en": "Contributed to an advertiser-support agent, covering model training, evaluation and annotation tools to bring LLMs into advertising-service workflows."},
+      "date": "2024.12 - 2025.04",
+      "summary": {"zh": "参与内部算法平台体验与功能逻辑重构，搭建模型训练数据看板；设计 AI 预标注与人工复核流程，提升训练可视化和标注效率。", "en": "Contributed to the internal ML platform's UX and functional redesign, built training dashboards, and designed AI pre-annotation with human review to improve training visibility and annotation efficiency."},
       "highlights": [
-        {"value": "60%", "label": {"zh": "人工操作步骤减少", "en": "fewer manual steps"}},
-        {"value": "200+", "label": {"zh": "标注人员使用", "en": "annotators supported"}}
+        {"value": "67%", "label": {"zh": "训练状态自助查看率", "en": "training status self-service rate"}},
+        {"value": "−90%", "label": {"zh": "单条标注耗时", "en": "annotation time per item"}}
       ],
       "details": [
-        {"zh": "整理训练问答并维护业务知识库，将广告业务知识转化为训练和评测素材，支持 AML 客服 Agent 的迭代与上线验收。", "en": "Prepared training Q&A and maintained business knowledge bases, turning advertising knowledge into training and evaluation materials for AML support-agent iterations and launch acceptance."},
-        {"zh": "开展模型输出评测，验证回答质量及功能完整性，定位问题并推动产品迭代。", "en": "Evaluated model outputs, verified response quality and functional completeness, and used findings to guide product iterations."},
-        {"zh": "参与标注工具设计，引入智能预标注功能，减少人工操作步骤 60%，支持 200+ 标注人员使用。", "en": "Helped design annotation tools with intelligent pre-annotation, reducing manual steps by 60% and supporting over 200 annotators."}
+        {"zh": "模型训练可视化：参与内部算法平台的体验与功能逻辑重构，搭建训练数据看板，整合模型调用量、GPU 资源占用等关键指标。上线后训练状态自助查看率提升至 67%，针对模型训练情况的 Oncall 次数减少 56%。", "en": "Training visibility: contributed to platform UX and functional redesign, building dashboards that combined model invocation counts, GPU utilization and other key metrics. Training-status self-service reached 67%, and training-related on-call requests fell by 56%."},
+        {"zh": "AI 预标注设计：针对人工标注耗时长、重复性操作多的问题，设计标注功能并接入 Doubao1.5-lite，形成“模型预标注—人工复核修正”的协作流程；单条标注耗时下降 90%，预标注采纳率达 87%。", "en": "AI pre-annotation: designed annotation features using Doubao1.5-lite to address slow, repetitive manual work. Established a model-pre-annotation and human-review workflow, reducing time per item by 90% with an 87% pre-annotation acceptance rate."}
       ]
     },
     {
@@ -90,35 +88,59 @@
       "logo": "/assets/brands/bytedance.png",
       "role": {"zh": "数据产品", "en": "Data Product"},
       "date": "2024.09 - 2024.12",
-      "summary": {"zh": "参与 DataFinder 用户行为分析平台建设，通过竞品分析、用户调研和产品推广，支持业务决策及产品增长。", "en": "Worked on DataFinder, a user-behavior analytics platform, using competitive research, user interviews and product adoption initiatives to support decisions and growth."},
+      "summary": {"zh": "参与 DataFinder 用户行为分析平台建设，推动 Session Replay 会话回放功能；面向豆包引入意图识别分析维度，建立统一的对话分析标准。", "en": "Contributed to DataFinder's user-behavior analytics with Session Replay, and introduced intent-recognition dimensions and unified conversation-analysis standards for Doubao."},
       "highlights": [
-        {"value": "+100%", "label": {"zh": "三个月内月活增长", "en": "MAU growth in three months"}},
+        {"value": "≈¥1.7M", "label": {"zh": "相关业务后续收益 / 天", "en": "subsequent business revenue / day"}},
         {"value": "+13%", "label": {"zh": "Q4 用户满意度", "en": "Q4 user satisfaction"}}
       ],
       "details": [
-        {"zh": "调研神策、GIO、诸葛 IO、Mixpanel 等竞品的定价和功能，提出并落地三条业务优化方向；引入的 Session Replay 功能后续为“橙子建站”业务带来 170 万元 / 天收益。", "en": "Researched pricing and features across Sensors Data, GrowingIO, Zhuge IO and Mixpanel. Three proposed improvements were adopted; the introduced Session Replay feature later brought RMB 1.7 million in daily revenue to the Orange Site Builder business."},
-        {"zh": "利用漏斗分析和用户分群定位流失用户，开展体验调研；结合运营宣传和业务案例分享推广 BTM，三个月内实现月活用户增长 100%。", "en": "Used funnel analysis and segmentation to identify churned users for interviews. Promoted BTM through outreach and business-case sessions, achieving 100% MAU growth within three months."},
-        {"zh": "调研豆包对 bot 与 message 的分析需求，引入意图识别分析维度，支持单个对话内容分析准确率提升 5%，Q4 用户整体满意度提升 13%。", "en": "Studied Doubao's bot and message analytics needs and introduced intent-recognition dimensions, supporting a 5% improvement in per-conversation analysis accuracy and a 13% rise in overall user satisfaction in Q4."}
+        {"zh": "会话回放建设：面向业务团队定位用户流失原因的场景，开展海内外竞品调研，推动 DataFinder 新增 Session Replay 会话回放功能；该能力后续为“橙子建站”业务带来约 170 万元 / 天收益。", "en": "Session Replay: researched domestic and international competitors to help business teams investigate user churn, and drove the addition of Session Replay to DataFinder. The capability subsequently brought approximately RMB 1.7 million in daily revenue to the Orange Site Builder business."},
+        {"zh": "大模型对话分析：面向豆包业务线多主体分析场景，调研需求与痛点，围绕“场景梳理—维度设计—标准落地”引入意图识别分析维度，建立统一的对话分析标准；支撑单对话内容分析准确率提升 5%，Q4 用户整体满意度提升 13%。", "en": "LLM conversation analytics: investigated Doubao's multi-entity analysis needs and pain points. Mapped scenarios, designed intent-recognition dimensions and established unified standards, supporting a 5% improvement in per-conversation analysis accuracy and a 13% improvement in overall Q4 user satisfaction."}
       ]
     }
   ],
   "projects": [
     {
+      "id": "cultureweave",
       "name": {"zh": "CultureWeave", "en": "CultureWeave"},
       "subtitle": {"zh": "知识图谱增强的多模态生成系统", "en": "Knowledge-graph-enhanced multimodal generation"},
       "role": {"zh": "独立完成", "en": "Independent project"},
       "date": "2026.01 - 2026.11",
       "url": "https://github.com/liyanyi1123/CultureWeave",
-      "summary": {"zh": "面向文化数字化的 AIGC 原型，支持脚本创作、图像与视频可控生成，以及文化来源追溯。", "en": "An AIGC prototype for cultural digitization, supporting script creation, controllable image and video generation, and cultural source tracing."},
-      "details": [
-        {"zh": "以结构化文化知识指导脚本与视觉生成，相比无约束生成，帧间感知距离（LPIPS）降低 19.6%。", "en": "Guided scripts and visual generation with structured cultural knowledge, reducing inter-frame perceptual distance (LPIPS) by 19.6% compared with unconstrained generation."},
-        {"zh": "独立开发 Python / JavaScript Web 原型，集成 DeepSeek、Seedream、Seedance API，串联脚本、关键帧和视频合成，并实现响应校验、失败重试与任务状态持久化。", "en": "Independently built a Python / JavaScript web prototype integrating DeepSeek, Seedream and Seedance APIs, from scripts to keyframes and video synthesis, with response validation, retries and persistent task state."}
+      "summary": {"zh": "面向文化数字化，以结构化文化知识约束脚本与关键帧生成，减少 AIGC 中的错误文化元素。独立完成生成框架与 Web 原型，成果发表于 ACM VINCI’26，第一作者。", "en": "A cultural-digitization system that constrains scripts and keyframes with structured cultural knowledge to reduce incorrect cultural elements. Independently designed the framework and built the web prototype; published at ACM VINCI '26 as first author."},
+      "highlights": [
+        {"value": "+60%", "label": {"zh": "文化准确度提升", "en": "cultural accuracy improvement"}},
+        {"value": "−19.6%", "label": {"zh": "帧间 LPIPS", "en": "inter-frame LPIPS"}}
       ],
-      "stack": ["Python", "JavaScript", "Knowledge Graph", "AIGC"]
+      "details": [
+        {"zh": "框架设计：针对无约束 AIGC 易生成错误文化元素的问题，提出知识图谱增强的文化叙事生成框架，以结构化文化知识约束脚本与关键帧生成；文化准确度提升 60%，帧间感知距离（LPIPS）降低 19.6%。", "en": "Framework: proposed a knowledge-graph-enhanced cultural narrative framework to address incorrect cultural elements in unconstrained AIGC. Structured knowledge guides scripts and keyframes, improving cultural accuracy by 60% and reducing inter-frame perceptual distance (LPIPS) by 19.6%."},
+        {"zh": "系统开发：使用 vibe coding 独立开发 Python / JavaScript Web 原型，串联 DeepSeek 脚本创作、Seedream 关键帧生成与 Seedance 视频合成。加入响应校验、失败重试和任务状态持久化，保障多步骤生成任务稳定执行。", "en": "System development: independently built a Python / JavaScript web prototype through vibe coding, connecting DeepSeek scriptwriting, Seedream keyframes and Seedance video synthesis. Added response validation, retries and persistent task state for reliable multi-step generation."}
+      ],
+      "stack": ["Python", "JavaScript", "Knowledge Graph", "AIGC"],
+      "showPublications": true
+    },
+    {
+      "id": "artwork-similarity",
+      "name": {"zh": "数字作品查重与溯源", "en": "Artwork Similarity & Provenance"},
+      "subtitle": {"zh": "基于 CLIP–ViT 的双模型联合判定", "en": "Joint similarity detection with CLIP–ViT"},
+      "role": {"zh": "算法设计", "en": "Algorithm design"},
+      "date": "2025.09 - 2026.08",
+      "url": "https://github.com/liyanyi1123/artwork-similarity",
+      "summary": {"zh": "面向原创艺术家的权益保护，构建数字作品登记、查重与溯源系统，识别重复及经编辑变换的同源作品。", "en": "A digital artwork registration, duplicate-detection and provenance system for protecting artists' rights, identifying duplicates and edited versions of the same work."},
+      "highlights": [
+        {"value": "99.36%", "label": {"zh": "合并校准集 F1", "en": "F1 on the combined calibration set"}},
+        {"value": "−57%", "label": {"zh": "较 CLIP 单模型误匹配数", "en": "false matches vs. CLIP alone"}}
+      ],
+      "details": [
+        {"zh": "项目概述：面向原创艺术家的权益保护，构建数字作品登记、查重与溯源系统，识别重复及经编辑变换的同源作品。", "en": "Overview: built a digital artwork registration, duplicate-detection and provenance system to protect original artists' rights, identifying duplicates and edited versions of the same work."},
+        {"zh": "算法设计：针对文件哈希难以识别缩放、重压缩后同源作品的问题，基于 PyTorch 实现 CLIP–ViT 双模型特征提取与归一化，采用两路余弦相似度绝对值均超过阈值的联合判定策略，减少误匹配。", "en": "Algorithm: addressed file hashes' limitations when matching resized or recompressed works. Implemented CLIP–ViT feature extraction and normalization in PyTorch, requiring the absolute cosine similarity from both branches to exceed their thresholds to reduce false matches."},
+        {"zh": "效果验证：在 ArtBench 与 WikiArt 合并校准集上，F1 达 99.36%；相较 CLIP 单模型，误匹配数减少约 57%。", "en": "Validation: achieved an F1 of 99.36% on the combined ArtBench and WikiArt calibration set, with approximately 57% fewer false matches than CLIP alone."}
+      ],
+      "stack": ["Python", "PyTorch", "CLIP", "ViT"]
     }
   ],
   "publications": [
-    {"title": {"zh": "CultureWeave：知识图谱增强的服饰叙事生成", "en": "CultureWeave: Knowledge-Graph-Enhanced Costume Narrative Generation"}, "authorship": {"zh": "第一作者", "en": "First author"}, "venue": "VINCI 2026", "status": {"zh": "已录用", "en": "Accepted"}},
+    {"title": {"zh": "CultureWeave：知识图谱增强的服饰叙事生成", "en": "CultureWeave: Knowledge-Graph-Enhanced Costume Narrative Generation"}, "authorship": {"zh": "第一作者", "en": "First author"}, "venue": "ACM VINCI ’26", "status": {"zh": "已发表", "en": "Published"}},
     {"title": {"zh": "Archive to Figure：基于档案的历史人物生成", "en": "Archive to Figure: Generating Historical Figures from Archives"}, "authorship": {"zh": "学生第一作者", "en": "Student first author"}, "venue": "VINCI 2026", "status": {"zh": "已录用", "en": "Accepted"}}
   ]
 }
